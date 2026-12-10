@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BRASA Forge · Sites, sistemas, apps, IA e branding</title>
-  <meta name="description" content="Estúdio digital que forja sites, sistemas, apps, SaaS, agentes de IA e marcas. Sua ideia, nossa tecnologia.">
+  <title>{{marca.titulo}}</title>
+  <meta name="description" content="{{marca.descricao}}">
   <meta name="claude:search" content="Site do estúdio digital BRASA Forge, de São Paulo, que faz sites, sistemas, apps, SaaS, agentes de IA e branding. Página em vermelho-brasa, creme e preto, com o nome gigante atrás de uma TV retrô que gira com o mouse, uma mancha de fluido que troca as cores, lista de serviços que sintoniza canais, projetos, processo, dúvidas e contato pelo WhatsApp. Lembra o site de um estúdio criativo premiado.">
   <meta name="theme-color" content="#0a0907">
-  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
   <!-- Primeira pintura. Este script decide, antes de qualquer coisa aparecer:
        · o tema (?tema=lilas, ?tema=limao ou ?tema=laranja; sem nada, o vermelho), como classe no <html>;
        · se a página tem a mesa (WebGL2, sem "movimento reduzido") e se toca a abertura (?pronto pula, para prints);
@@ -43,9 +43,18 @@
       }, 4000);
     })();
   </script>
-  <style>html{background:#ff3d00}body{margin:0}.abre{display:none}.abrindo .abre{z-index:50;pointer-events:none;place-items:center;display:grid;position:fixed;inset:0}.abre__simbolo{width:66px;height:66px;fill:var(--claro,#fcf3ea);animation:.55s cubic-bezier(.16,1,.3,1) backwards abre-nasce;overflow:visible}.abre__estrela{transform-box:fill-box;transform-origin:50%;animation:1.1s cubic-bezier(.37,0,.63,1) .55s infinite abre-pulsa}@keyframes abre-nasce{0%{transform:scale(.03)}}@keyframes abre-pulsa{0%,to{transform:scale(1)}50%{transform:scale(.7)rotate(12deg)}}@media (prefers-reduced-motion:reduce){.abre__simbolo,.abre__estrela{animation:none}}</style>
-  <script type="module" crossorigin src="./assets/index-c6way8ao.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CXb5aoC7.css">
+  <style>
+    html { background: #ff3d00; }
+    body { margin: 0; }
+    .abre { display: none; }
+    .abrindo .abre { display: grid; place-items: center; position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+    .abre__simbolo { width: 66px; height: 66px; overflow: visible; fill: var(--claro, #fcf3ea); animation: abre-nasce 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    .abre__estrela { transform-box: fill-box; transform-origin: 50% 50%; animation: abre-pulsa 1.1s cubic-bezier(0.37, 0, 0.63, 1) 0.55s infinite; }
+    @keyframes abre-nasce { from { transform: scale(0.03); } }
+    @keyframes abre-pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.7) rotate(12deg); } }
+    @media (prefers-reduced-motion: reduce) { .abre__simbolo, .abre__estrela { animation: none; } }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
 </head>
 <body>
   <a class="pular" href="#manifesto">Pular para o conteúdo</a>
@@ -54,375 +63,27 @@
   <!-- o símbolo da abertura mora no HTML: aparece na primeira pintura, antes do JS. É a estrela de quatro pontas da
        tela da TV do logo (o brilho de um tubo ligando): nasce de um ponto no preto e pulsa -->
   <div class="abre" aria-hidden="true">
-    <svg class="abre__simbolo" viewBox="0,0,100,100"><path class="abre__estrela" d="M50 0C50 25 75 50 100 50C75 50 50 75 50 100C50 75 25 50 0 50C25 50 50 25 50 0Z"/></svg>
+    <svg class="abre__simbolo" viewBox="{{logo.estrela.viewBox}}"><path class="abre__estrela" d="{{logo.estrela.d}}"/></svg>
   </div>
 
-  <header class="barra" data-sobre="hero">
-  <!-- o logo BRASA FORGE numa cor só (assim ele funciona na mistura da barra); caminhos tirados da Archivo -->
-  <a class="barra__marca" href="#topo" aria-label="BRASA Forge: voltar ao início">
-    <svg class="logotipo" viewBox="0 0 4581.0 1224.6" aria-hidden="true"><path transform="translate(-74.0 700.0)" d="M74 0V-688H668Q724.6478873239437 -688.0 771.3239436619718 -666.5Q818 -645 845.5 -607.0Q873 -569 873 -519Q873 -469 856.0 -437.0Q839 -405 810.5421686746988 -386.5Q782.0843373493976 -368.0 748 -359V-355Q787.1020408163265 -347.0 819.0510204081633 -327.5Q851 -308 870.0 -273.0Q889 -238 889 -183Q889 -128 860.5 -87.0Q832 -46 783.0 -23.0Q734 0 674 0ZM321 -160H575Q602.3617021276596 -160.0 619.1808510638298 -176.0Q636 -192 636 -224Q636 -239 628.2799239098624 -251.5Q620.559847819725 -264.0 606.5642376353526 -271.0Q592.5686274509803 -278.0 575 -278H321ZM321 -420H559Q578.3802816901409 -420.0 591.6901408450705 -427.5Q605 -435 612.5 -449.0Q620 -463 620 -484Q620 -506 602.2352941176471 -521.5Q584.4705882352941 -537.0 559 -537H321ZM1004.0 0V-688H1600.0Q1677.0 -688 1728.5 -656.0Q1780.0 -624 1806.0 -572.0Q1832.0 -520 1832.0 -460Q1832.0 -391 1801.5 -337.5Q1771.0 -284 1712.0 -252L1848.0 0H1569.0L1465.0 -215H1251.0V0ZM1251.0 -386H1513.0Q1541.0 -386 1560.0 -403.5Q1579.0 -421 1579.0 -452Q1579.0 -473 1570.0 -487.5Q1561.0 -502 1546.5 -509.5Q1532.0 -517 1513.0 -517H1251.0ZM1881.0 0 2214.0 -688H2486.0L2819.0 0H2554.0L2513.0 -91H2176.0L2136.0 0ZM2251.0 -262H2438.0L2390.0 -378Q2387.0 -386 2382.0 -399.5Q2377.0 -413 2371.0 -430.0Q2365.0 -447 2359.5 -464.0Q2354.0 -481 2349.0 -495H2342.0Q2336.0 -478 2328.0 -456.0Q2320.0 -434 2312.5 -413.0Q2305.0 -392 2299.0 -378ZM3295.0 12Q3206.0 12 3129.0 1.5Q3052.0 -9 2994.0 -34.5Q2936.0 -60 2903.0 -105.5Q2870.0 -151 2870.0 -220Q2870.0 -222 2870.0 -225.5Q2870.0 -229 2871.0 -233H3112.0Q3111.0 -229 3111.0 -225.5Q3111.0 -222 3111.0 -219Q3111.0 -189 3131.0 -173.0Q3151.0 -157 3187.0 -151.5Q3223.0 -146 3270.0 -146Q3289.0 -146 3309.5 -146.5Q3330.0 -147 3349.5 -149.5Q3369.0 -152 3384.5 -157.0Q3400.0 -162 3409.5 -170.5Q3419.0 -179 3419.0 -192Q3419.0 -210 3396.5 -220.0Q3374.0 -230 3335.5 -235.5Q3297.0 -241 3249.5 -246.0Q3202.0 -251 3151.0 -259.0Q3100.0 -267 3052.5 -281.5Q3005.0 -296 2966.5 -321.0Q2928.0 -346 2905.5 -385.0Q2883.0 -424 2883.0 -480Q2883.0 -540 2914.5 -582.0Q2946.0 -624 3000.0 -650.0Q3054.0 -676 3124.0 -688.0Q3194.0 -700 3270.0 -700Q3348.0 -700 3416.5 -688.5Q3485.0 -677 3537.5 -652.0Q3590.0 -627 3620.0 -586.5Q3650.0 -546 3650.0 -488V-476H3411.0V-480Q3411.0 -500 3398.0 -515.5Q3385.0 -531 3356.0 -540.5Q3327.0 -550 3280.0 -550Q3232.0 -550 3200.0 -544.0Q3168.0 -538 3152.5 -527.5Q3137.0 -517 3137.0 -505Q3137.0 -487 3159.5 -477.0Q3182.0 -467 3220.5 -461.5Q3259.0 -456 3306.5 -451.0Q3354.0 -446 3405.0 -438.5Q3456.0 -431 3503.5 -417.5Q3551.0 -404 3589.5 -380.0Q3628.0 -356 3650.5 -319.0Q3673.0 -282 3673.0 -228Q3673.0 -143 3623.5 -90.0Q3574.0 -37 3488.5 -12.5Q3403.0 12 3295.0 12ZM3717.0 0 4050.0 -688H4322.0L4655.0 0H4390.0L4349.0 -91H4012.0L3972.0 0ZM4087.0 -262H4274.0L4226.0 -378Q4223.0 -386 4218.0 -399.5Q4213.0 -413 4207.0 -430.0Q4201.0 -447 4195.5 -464.0Q4190.0 -481 4185.0 -495H4178.0Q4172.0 -478 4164.0 -456.0Q4156.0 -434 4148.5 -413.0Q4141.0 -392 4135.0 -378Z"/><path transform="translate(0 825.9) scale(0.56049) translate(-88.3 699.4)" d="M88.25006103515625 0.0V-687.3804321289062H758.2282104492188V-543.6414184570312H276.39111328125V-396.66302490234375H707.1847534179688V-252.92401123046875H276.39111328125V0.0ZM2228.451591565205 12.0Q2090.8004829956717 12.0 1990.0442531323379 -30.070648193359375Q1889.288023269004 -72.14129638671875 1834.8369429467384 -151.64129638671875Q1780.3858626244728 -231.14129638671875 1780.3858626244728 -343.52697095435684Q1780.3858626244728 -456.85870361328125 1834.8369429467384 -536.2391357421875Q1889.288023269004 -615.6195678710938 1990.0442531323379 -657.5Q2090.8004829956717 -699.3804321289062 2228.451591565205 -699.3804321289062Q2367.7553694604103 -699.3804321289062 2468.086881911582 -657.5Q2568.418394362754 -615.6195678710938 2622.8694746850197 -536.2391357421875Q2677.3205550072853 -456.85870361328125 2677.3205550072853 -343.52697095435684Q2677.3205550072853 -231.14129638671875 2622.8694746850197 -151.64129638671875Q2568.418394362754 -72.14129638671875 2468.086881911582 -30.070648193359375Q2367.7553694604103 12 2228.451591565205 12.0ZM2228.853208815879 -131.739013671875Q2285.1467268822853 -131.739013671875 2331.820677077598 -145.16836547851562Q2378.4946272729103 -158.59771728515625 2412.6196577904884 -184.26620483398438Q2446.7446883080665 -209.9346923828125 2465.3914473412697 -247.5941365559896Q2484.038206374473 -285.2535807291667 2484.038206374473 -333.0V-356.38043212890625Q2484.038206374473 -403.9236550527076 2465.3914473412697 -441.18469739940065Q2446.7446883080665 -478.44573974609375 2412.6196577904884 -503.92401123046875Q2378.4946272729103 -529.4022827148438 2331.820677077598 -542.5218505859375Q2285.1467268822853 -555.6414184570312 2228.853208815879 -555.6414184570312Q2172.559690749473 -555.6414184570312 2125.8857405541603 -542.5218505859375Q2079.211790358848 -529.4022827148438 2045.0867598412697 -503.92401123046875Q2010.9617293236915 -478.44573974609375 1992.6247542260353 -441.18469739940065Q1974.287779128379 -403.9236550527076 1974.287779128379 -356.38043212890625V-333.0Q1974.287779128379 -285.2535807291667 1992.6247542260353 -247.5941365559896Q2010.9617293236915 -209.9346923828125 2045.0867598412697 -184.26620483398438Q2079.211790358848 -158.59771728515625 2125.8857405541603 -145.16836547851562Q2172.559690749473 -131.739013671875 2228.853208815879 -131.739013671875ZM3749.760799955977 0.0V-687.3804321289062H4313.543270659102Q4388.064999174727 -687.3804321289062 4436.467159819258 -656.9293518066406Q4484.869320463789 -626.478271484375 4509.010616850508 -576.6467590332031Q4533.151913237227 -526.8152465820312 4533.151913237227 -467.434814453125Q4533.151913237227 -403.391357421875 4502.032345366133 -349.891357421875Q4470.912777495039 -296.391357421875 4407.575802397383 -265.6304931640625L4549.771481108321 0.0H4337.684811186446L4220.054318022383 -233.5870361328125H3937.9018522020706V0.0ZM3937.9018522020706 -376.70648193359375H4254.423824858321Q4294.195614409102 -376.70648193359375 4317.222805571211 -400.40216064453125Q4340.249996733321 -424.09783935546875 4340.249996733321 -462.53265380859375Q4340.249996733321 -488.48919677734375 4330.010860991133 -506.70660400390625Q4319.771725248946 -524.9240112304688 4300.6249662157425 -534.28271484375Q4281.478207182539 -543.6414184570312 4254.423824858321 -543.6414184570312H3937.9018522020706ZM5992.037897932012 12.0Q5783.657465803106 12.0 5679.2770336742 -76.0Q5574.896601545293 -164.0 5574.896601545293 -343.38043212890625Q5574.896601545293 -460.7608642578125 5628.847681867559 -540.0706481933594Q5682.798762189825 -619.3804321289062 5785.010706769903 -659.3804321289062Q5887.222651349981 -699.3804321289062 6030.266108381231 -699.3804321289062Q6120.124811994512 -699.3804321289062 6196.075892316778 -683.5Q6272.026972639043 -667.6195678710938 6328.429133283575 -635.7391357421875Q6384.831293928106 -603.8587036132812 6415.853022443731 -555.478271484375Q6446.874750959356 -507.09783935546875 6446.874750959356 -442.09783935546875H6263.874995099981Q6263.874995099981 -472.391357421875 6245.538020002325 -494.347900390625Q6227.201044904668 -516.304443359375 6195.385798322637 -529.6631469726562Q6163.570551740606 -543.0218505859375 6123.20638548084 -549.3316345214844Q6082.842219221075 -555.6414184570312 6038.168269025762 -555.6414184570312Q5976.831293928106 -555.6414184570312 5926.896479474981 -543.5218505859375Q5876.961665021856 -531.4022827148438 5841.336634504278 -506.42401123046875Q5805.7116039867 -481.44573974609375 5786.75506101795 -443.86962890625Q5767.7985180492 -406.29351806640625 5767.7985180492 -356.0V-332.0Q5767.7985180492 -261.22821044921875 5797.803980695684 -217.152099609375Q5827.809443342168 -173.07598876953125 5884.4127453441215 -152.40750122070312Q5941.016047346075 -131.739013671875 6020.689997541387 -131.739013671875Q6098.331415998418 -131.739013671875 6152.554285871465 -145.695556640625Q6206.777155744512 -159.652099609375 6235.135859357793 -186.51626586914062Q6263.494562971075 -213.38043212890625 6263.494562971075 -249.9130859375V-256.391357421875H6011.744379865606V-384.0H6447.874750959356V0.0H6336.374873029668L6318.092280256231 -84.6739501953125Q6279.950983869512 -51.33697509765625 6229.782496320684 -29.788055419921875Q6179.614008771856 -8.2391357421875 6119.825953351934 1.88043212890625Q6060.037897932012 12.0 5992.037897932012 12.0ZM7543.271538876797 0.0V-687.3804321289062H8253.488824033047V-543.6414184570312H7731.793023251797V-418.70648193359375H8190.825799130704V-278.391357421875H7731.793023251797V-143.739013671875H8261.488824033047V0.0Z"/></svg>
-  </a>
-  <nav class="barra__nav" aria-label="Seções">
-    <a class="etiqueta" href="#trabalhos"><span>Trabalhos</span></a>
-    <a class="etiqueta" href="#servicos"><span>Serviços</span></a>
-    <a class="etiqueta" href="#contato"><span>Contato</span></a>
-  </nav>
-</header>
-
+  <!-- @secao barra -->
 
   <main>
-    <section class="hero" id="topo" data-faixa="hero" style="--ap-l: 1; --ap-a: 1.0684">
-  <!-- o nome gigante, de margem a margem, atrás do aparelho. Com a mesa, quem desenha é ela (data-tinta); o nome
-       para leitor de tela é o texto escondido -->
-  <div class="hero__bloco">
-    <h1 class="hero__nome">
-      <span class="so-leitor">BRASA Forge</span>
-      <span class="hero__um" data-tinta="nome" data-cores="tinta,claro" aria-hidden="true">BRASA</span>
-    </h1>
-  </div>
-  <p class="hero__frase" data-tinta="frase">Sua ideia entra fria e sai em brasa: sites, sistemas, apps, IA e marcas forjados para vender mais</p>
-  <!-- o aparelho: a caixa dele (o corpo de frente, com as antenas) é um botão, para o teclado; com o mouse, vale a
-       silhueta desenhada (src/gl/estante.js). O filho é o quadro de repouso, para a página sem a mesa -->
-  <button class="hero__aparelho aparelho" type="button" data-aparelho="hero" data-modelo="tv" data-cedo aria-label="TV da BRASA Forge: trocar de canal"><span class="aparelho__quadro" style="aspect-ratio: 976 / 1024; background-image: url(aparelhos/tv/cor.webp); background-size: 400% 400%; background-position: 0% 66.6667%"></span></button>
-  <!-- o complemento do nome, numa etiqueta colada em cima da palavra (é DOM comum, não muda de cor na mancha). O
-       motion/nome.js prende ela à tinta do nome, na âncora do config.js -->
-  <span class="hero__adesivo etiqueta" aria-hidden="true"><svg class="etiqueta__estrela" viewBox="0 0 100 100"><path d="M50 0C50 25 75 50 100 50C75 50 50 75 50 100C50 75 25 50 0 50C25 50 50 25 50 0Z"/></svg>forge</span>
-</section>
+    <!-- @secao hero -->
 
+    <!-- @secao manifesto -->
 
-    <!-- Manifesto: o fundo da marca continua do hero (faixa "destaque": dentro da mancha o fundo fica claro e o texto,
-     que é DOM comum, segue em tinta). A frase acende linha por linha (motion/manifesto.js) -->
-<section class="manifesto" id="manifesto" data-faixa="destaque" aria-labelledby="manifesto-frase">
-  <div class="manifesto__dentro">
-    <span class="manifesto__rotulo etiqueta">O estúdio</span>
-    <h2 class="manifesto__frase" id="manifesto-frase">Toda ideia chega fria. Aqui ela vai pro fogo e sai pronta pra vender.</h2>
-    <p class="manifesto__texto">Estratégia, design, código e IA no mesmo time. Nada de template: cada projeto é forjado em cima do problema real do seu negócio.</p>
-    <dl class="manifesto__numeros">
-      <div class="manifesto__numero"><dt>5</dt><dd>frentes: IA, sites, apps, marca e social</dd></div>
-      <div class="manifesto__numero"><dt>15</dt><dd>projetos no portfólio</dd></div>
-      <div class="manifesto__numero"><dt>24h</dt><dd>o seu agente de IA atendendo</dd></div>
-    </dl>
-  </div>
-</section>
+    <!-- @secao servicos -->
 
+    <!-- @secao trabalhos -->
 
-    <!-- Serviços: a lista é o seletor de canais da TV ao lado (motion/servicos.js); cada linha leva ao WhatsApp -->
-<section class="servicos" id="servicos" data-faixa="conteudo">
-  <div class="servicos__dentro">
-    <header class="servicos__topo">
-      <h2 class="titulo">Escolha o canal</h2>
-      <p class="servicos__apoio">Cinco frentes, um time só. Toque num canal e fale com a gente.</p>
-    </header>
-    <ol class="servicos__lista">
-      <li><a class="servicos__linha" href="https://wa.me/5511961409885?text=Oi%2C%20BRASA%20Forge!%20Quero%20falar%20sobre%20IA%20e%20automa%C3%A7%C3%A3o." target="_blank" rel="noopener">
-        <span class="servicos__canal etiqueta">Canal 1</span>
-        <span class="servicos__texto"><span class="servicos__nome">IA e automação</span><span class="servicos__frase">Agentes de IA que atendem, qualificam e vendem por você.</span></span>
-        <span class="servicos__prazo">atende 24h</span>
-      </a></li>
-      <li><a class="servicos__linha" href="https://wa.me/5511961409885?text=Oi%2C%20BRASA%20Forge!%20Quero%20falar%20sobre%20um%20site%20ou%20sistema." target="_blank" rel="noopener">
-        <span class="servicos__canal etiqueta">Canal 2</span>
-        <span class="servicos__texto"><span class="servicos__nome">Sites e sistemas</span><span class="servicos__frase">Sites que convertem e sistemas que organizam a operação.</span></span>
-        <span class="servicos__prazo">feito sob medida</span>
-      </a></li>
-      <li><a class="servicos__linha" href="https://wa.me/5511961409885?text=Oi%2C%20BRASA%20Forge!%20Quero%20falar%20sobre%20um%20app%20ou%20SaaS." target="_blank" rel="noopener">
-        <span class="servicos__canal etiqueta">Canal 3</span>
-        <span class="servicos__texto"><span class="servicos__nome">Apps e SaaS</span><span class="servicos__frase">Do MVP ao produto por assinatura, com login e pagamento.</span></span>
-        <span class="servicos__prazo">do MVP à escala</span>
-      </a></li>
-      <li><a class="servicos__linha" href="https://wa.me/5511961409885?text=Oi%2C%20BRASA%20Forge!%20Quero%20falar%20sobre%20branding%20e%20identidade%20visual." target="_blank" rel="noopener">
-        <span class="servicos__canal etiqueta">Canal 4</span>
-        <span class="servicos__texto"><span class="servicos__nome">Branding e identidade visual</span><span class="servicos__frase">Logo, cores, tipografia e o jeito da sua marca falar.</span></span>
-        <span class="servicos__prazo">marca completa</span>
-      </a></li>
-      <li><a class="servicos__linha" href="https://wa.me/5511961409885?text=Oi%2C%20BRASA%20Forge!%20Quero%20falar%20sobre%20social%20media." target="_blank" rel="noopener">
-        <span class="servicos__canal etiqueta">Canal 5</span>
-        <span class="servicos__texto"><span class="servicos__nome">Social media</span><span class="servicos__frase">Posts, carrosséis e Reels que fazem a marca ser lembrada.</span></span>
-        <span class="servicos__prazo">todo mês</span>
-      </a></li>
-    </ol>
-    <!-- a TV: quem desenha é a mesa (gl/estante.js); a tela dela é só desta seção (gl/tela-canais.js) -->
-    <div class="servicos__tv aparelho" data-aparelho="servicos" data-modelo="tv" aria-hidden="true" style="--ap-l: 1; --ap-a: 1.0684"><span class="aparelho__quadro" style="aspect-ratio: 976 / 1024; background-image: url(aparelhos/tv/cor.webp); background-size: 400% 400%; background-position: 0% 66.6667%"></span></div>
-  </div>
-</section>
+    <!-- @secao processo -->
 
-
-    <!-- Trabalhos: uma linha por projeto (abre e fecha a própria linha). Com mouse, a mancha do cursor vira uma janela
-     para a foto do projeto sob ele (gl/mesa.js, motion/trabalhos.js). -->
-<section class="trabalhos" id="trabalhos" data-faixa="conteudo" data-janela>
-  <div class="trabalhos__dentro">
-    <header class="trabalhos__topo">
-      <h2 class="titulo">Saiu da forja</h2>
-      <p class="trabalhos__apoio">Sites, apps e sistemas que já saíram daqui. Abra um projeto para ver.</p>
-    </header>
-    <ol class="trabalhos__lista">
-      <li class="trabalho" style="--cor: #1a1a1a">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-0" data-i="0">
-          <span class="trabalhos__mini"><img src="casos/onix-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">Onix Import</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Funilaria e pintura · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-0"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/onix.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Carro em 3D, antes e depois dos serviços e orçamento direto pelo WhatsApp.</p><a class="trabalhos__link" href="https://onix-imports-site.vercel.app/" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #c4944a">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-1" data-i="1">
-          <span class="trabalhos__mini"><img src="casos/ama-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">AMA Veterinária</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Clínica veterinária · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-1"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/ama.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Site ilustrado e cheio de carinho para cães e gatos, com serviços e agendamento.</p><a class="trabalhos__link" href="https://ama-veterinaria.vercel.app/" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #4a2bb0">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-2" data-i="2">
-          <span class="trabalhos__mini"><img src="casos/cpn-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">CPN Guacá</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Academia · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-2"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/cpn.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Natação, hidroginástica, pilates e musculação, com aula experimental a um clique.</p><a class="trabalhos__link" href="https://cpn-site.vercel.app/" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #13265e">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-3" data-i="3">
-          <span class="trabalhos__mini"><img src="casos/cefeasite-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">Igreja CEFEA</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Igreja · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-3"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/cefeasite.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Cultos ao vivo, horários, contagem para o próximo culto e como chegar.</p><a class="trabalhos__link" href="https://cefea-site.vercel.app/" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #2a1206">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-4" data-i="4">
-          <span class="trabalhos__mini"><img src="casos/kaviz-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">KAVIZ</span>
-          <span class="trabalhos__tipo etiqueta">E-commerce</span>
-          <span class="trabalhos__ramo">Moda fitness · EUA · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-4"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/kaviz.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Loja de moda fitness para o mercado gringo, com visual cinematográfico e checkout.</p><a class="trabalhos__link" href="https://kaviz-forge-fitness.lovable.app" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #2a2108">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-5" data-i="5">
-          <span class="trabalhos__mini"><img src="casos/coelho-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">Coelho Motors</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Concessionária · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-5"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/coelho.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Estoque, busca avançada, agendamento de visita e WhatsApp num site escuro e dourado.</p><a class="trabalhos__link" href="https://coelhomotors.com" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #4a1d2c">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-6" data-i="6">
-          <span class="trabalhos__mini"><img src="casos/keli-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">Dra. Kéli Nunes</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Estética facial · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-6"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/keli.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Rosto em 3D que gira e mostra cada procedimento, com agendamento de avaliação.</p><a class="trabalhos__link" href="https://site-dra-keli.vercel.app" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #f06a2a">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-7" data-i="7">
-          <span class="trabalhos__mini"><img src="casos/uno-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">Uno Óticas</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Ótica · 6 lojas · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-7"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/uno.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Óculos em 3D atravessando a tela e exame de vista gratuito a um clique.</p><a class="trabalhos__link" href="https://uno-oticas-site.vercel.app" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #b8231c">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-8" data-i="8">
-          <span class="trabalhos__mini"><img src="casos/akari-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">AKARI</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Restaurante japonês · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-8"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/akari.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Tipografia gigante, cardápio, rodízio, reserva de mesa e delivery.</p><a class="trabalhos__link" href="" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #1e1e1e">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-9" data-i="9">
-          <span class="trabalhos__mini"><img src="casos/bb-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">B&amp;B Multimarcas</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Veículos de luxo · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-9"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/bb.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Estoque, números da loja e WhatsApp sempre à mão para 3 lojas em SP.</p><a class="trabalhos__link" href="https://avenida-auto-showcase.lovable.app" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #f2c200">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-10" data-i="10">
-          <span class="trabalhos__mini"><img src="casos/burguinho-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">Mais Burguinho</span>
-          <span class="trabalhos__tipo etiqueta">Site</span>
-          <span class="trabalhos__ramo">Hamburgueria · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-10"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/burguinho.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Rodízio de mini burgers com valores, horários e reserva pelo WhatsApp.</p><a class="trabalhos__link" href="https://imirim-mini-burger-rodizio.lovable.app" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #2b0f4a">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-11" data-i="11">
-          <span class="trabalhos__mini"><img src="casos/navink-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">NAVINK</span>
-          <span class="trabalhos__tipo etiqueta">SaaS</span>
-          <span class="trabalhos__ramo">Estúdios de tatuagem · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-11"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/navink.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Agenda, clientes, orçamentos, financeiro e agente de atendimento. Em desenvolvimento.</p><a class="trabalhos__link" href="" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #2b2210">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-12" data-i="12">
-          <span class="trabalhos__mini"><img src="casos/cefea-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">App CEFEA</span>
-          <span class="trabalhos__tipo etiqueta">App</span>
-          <span class="trabalhos__ramo">Igreja · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-12"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/cefea.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>App devocional com palavra do dia, Bíblia, oração e perfil.</p><a class="trabalhos__link" href="" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #1f5fd8">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-13" data-i="13">
-          <span class="trabalhos__mini"><img src="casos/andorinha-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">Mercado Andorinha</span>
-          <span class="trabalhos__tipo etiqueta">App</span>
-          <span class="trabalhos__ramo">Supermercado · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-13"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/andorinha.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>App de compras com ofertas, cashback, categorias e carrinho.</p><a class="trabalhos__link" href="" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-      <li class="trabalho" style="--cor: #1a0b2a">
-        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-14" data-i="14">
-          <span class="trabalhos__mini"><img src="casos/naosecale-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
-          <span class="trabalhos__nome">Não se Cale</span>
-          <span class="trabalhos__tipo etiqueta">Plataforma</span>
-          <span class="trabalhos__ramo">Impacto social · 2026</span>
-          <span class="trabalhos__mais" aria-hidden="true"></span>
-        </button>
-        <div class="trabalhos__painel" id="trabalho-14"><div class="trabalhos__painel-dentro">
-          <span class="trabalhos__foto"><img src="casos/naosecale.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
-          <div class="trabalhos__resultado"><p>Plataforma de ajuda e denúncia segura, criada como proposta ao governo.</p><a class="trabalhos__link" href="" target="_blank" rel="noopener">Ver site ↗</a></div>
-        </div></div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-
-    <!-- Processo: quatro dias, quatro células entre fios. Entram uma a uma quando a seção chega (motion/entrada.js) -->
-<section class="processo" id="processo" data-faixa="conteudo" aria-labelledby="processo-titulo">
-  <div class="processo__dentro">
-    <h2 class="processo__titulo titulo" id="processo-titulo">Da primeira conversa ao projeto no ar</h2>
-    <ol class="processo__etapas" data-entra>
-      <li class="processo__etapa"><span class="processo__dia etiqueta">Etapa 1</span><h3>Conversa</h3><p>Entendemos o seu negócio, o seu cliente e o que precisa mudar. Sem custo.</p></li>
-      <li class="processo__etapa"><span class="processo__dia etiqueta">Etapa 2</span><h3>Proposta</h3><p>Escopo, prazo e valor por escrito, antes de qualquer cobrança.</p></li>
-      <li class="processo__etapa"><span class="processo__dia etiqueta">Etapa 3</span><h3>Forja</h3><p>Design e desenvolvimento com prévias para você aprovar no caminho.</p></li>
-      <li class="processo__etapa"><span class="processo__dia etiqueta">Etapa 4</span><h3>No ar</h3><p>Publicamos, treinamos a sua equipe e seguimos dando suporte.</p></li>
-    </ol>
-  </div>
-</section>
-
-
-    <!-- Dúvidas: acordeão, uma resposta aberta por vez (motion/acordeao.js) -->
-<section class="duvidas" id="duvidas" data-faixa="conteudo" aria-labelledby="duvidas-titulo">
-  <div class="duvidas__dentro">
-    <h2 class="titulo" id="duvidas-titulo">Antes de chamar</h2>
-    <ul class="duvidas__lista">
-      <li class="duvida">
-        <h3><button class="duvida__botao" type="button" id="duvida-0" aria-expanded="false" aria-controls="duvida-0-resposta"><span>Quanto custa?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
-        <div class="duvida__resposta" id="duvida-0-resposta" role="region" aria-labelledby="duvida-0"><div><p>Depende do tamanho e das funções. Depois da primeira conversa você recebe uma proposta com escopo e valor fechados, sem surpresa no meio do caminho.</p></div></div>
-      </li>
-      <li class="duvida">
-        <h3><button class="duvida__botao" type="button" id="duvida-1" aria-expanded="false" aria-controls="duvida-1-resposta"><span>Em quanto tempo fica pronto?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
-        <div class="duvida__resposta" id="duvida-1-resposta" role="region" aria-labelledby="duvida-1"><div><p>Uma landing page sai em poucos dias; sites completos, sistemas e apps levam algumas semanas. O prazo exato vai na proposta.</p></div></div>
-      </li>
-      <li class="duvida">
-        <h3><button class="duvida__botao" type="button" id="duvida-2" aria-expanded="false" aria-controls="duvida-2-resposta"><span>Vocês atendem fora de São Paulo e fora do Brasil?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
-        <div class="duvida__resposta" id="duvida-2-resposta" role="region" aria-labelledby="duvida-2"><div><p>Sim. O estúdio é de São Paulo e trabalha 100% online, com reuniões por vídeo e conversa pelo WhatsApp.</p></div></div>
-      </li>
-      <li class="duvida">
-        <h3><button class="duvida__botao" type="button" id="duvida-3" aria-expanded="false" aria-controls="duvida-3-resposta"><span>O que um agente de IA faz na prática?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
-        <div class="duvida__resposta" id="duvida-3-resposta" role="region" aria-labelledby="duvida-3"><div><p>Conversa com os seus clientes no WhatsApp ou no site, tira dúvidas, agenda horários e passa para a equipe só o que precisa de um humano.</p></div></div>
-      </li>
-      <li class="duvida">
-        <h3><button class="duvida__botao" type="button" id="duvida-4" aria-expanded="false" aria-controls="duvida-4-resposta"><span>Consigo mexer no site depois?</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
-        <div class="duvida__resposta" id="duvida-4-resposta" role="region" aria-labelledby="duvida-4"><div><p>Sim. O projeto é seu: entregamos com painel fácil, treinamos a sua equipe e oferecemos suporte e manutenção.</p></div></div>
-      </li>
-    </ul>
-  </div>
-</section>
-
+    <!-- @secao duvidas -->
   </main>
 
-  <footer class="rodape" id="contato" data-faixa="rodape">
-  <div class="rodape__cena">
-    <h2 class="rodape__chamada" aria-label="Bora forjar">
-      <span class="rodape__palavra" data-tinta="chamada-1">Bora</span><span class="rodape__vao"><button class="rodape__aparelho aparelho" type="button" data-aparelho="rodape" data-modelo="tv-retrato" data-giro="-14" aria-label="TV de bolso: trocar de canal" style="--ap-l: 0.9052; --ap-a: 1.3213"><span class="aparelho__quadro" style="aspect-ratio: 1024 / 1024; background-image: url(aparelhos/tv-retrato/cor.webp); background-size: 400% 400%; background-position: 0% 66.6667%"></span></button></span><span class="rodape__palavra" data-tinta="chamada-2">forjar</span>
-    </h2>
-    <div class="rodape__contato rodape__troca">
-      <a class="pilula rodape__zap" href="https://wa.me/5511961409885?text=Oi%2C%20BRASA%20Forge!%20Quero%20tirar%20uma%20ideia%20do%20papel." target="_blank" rel="noopener">
-        <span>Chamar no WhatsApp</span>
-        <span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span>
-      </a>
-    </div>
-  </div>
-  <div class="rodape__pe">
-    <div class="rodape__firma">
-      <img class="rodape__logo" src="./logo.svg" width="168" height="45" alt="" loading="lazy" decoding="async">
-      <p class="rodape__assinatura rodape__troca">BRASA Forge · São Paulo.<br>Todos os direitos reservados.</p>
-    </div>
-    <ul class="rodape__redes rodape__troca" aria-label="Redes">
-      <li><a class="pilula pilula--cheia" href="https://www.instagram.com/brasa.forge" target="_blank" rel="noopener"><span>Instagram</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></a></li>
-    </ul>
-  </div>
-</footer>
+  <!-- @secao rodape -->
 
-
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
