@@ -1,0 +1,14 @@
+<!-- Manifesto: o fundo da marca continua do hero (faixa "destaque": dentro da mancha o fundo fica claro e o texto,
+     que é DOM comum, segue em tinta). A frase acende linha por linha (motion/manifesto.js) -->
+<section class="manifesto" id="manifesto" data-faixa="destaque" aria-labelledby="manifesto-frase">
+  <div class="manifesto__dentro">
+    <span class="manifesto__rotulo etiqueta">{{manifesto.rotulo}}</span>
+    <h2 class="manifesto__frase" id="manifesto-frase">{{manifesto.frase}}</h2>
+    <p class="manifesto__texto">{{manifesto.texto}}</p>
+    <dl class="manifesto__numeros">
+      <div class="manifesto__numero"><dt>{{manifesto.numeros.0.valor}}</dt><dd>{{manifesto.numeros.0.legenda}}</dd></div>
+      <div class="manifesto__numero"><dt>{{manifesto.numeros.1.valor}}</dt><dd>{{manifesto.numeros.1.legenda}}</dd></div>
+      <div class="manifesto__numero"><dt>{{manifesto.numeros.2.valor}}</dt><dd>{{manifesto.numeros.2.legenda}}</dd></div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+/* Rodapé: cena. Bloco na cor da tinta, as duas palavras enormes na cor da marca e o aparelho inclinado entre elas.
+   As palavras e o aparelho são desenhados pela mesa (dentro da mancha, que aqui é da cor da marca, as letras viram
+   tinta). O que é DOM (e-mail, botão, redes, assinatura) troca sozinho pelo mesmo truque da barra: cor da marca em
+   mix-blend-mode: difference. */
+.rodape {
+  min-height: max(62svh, 430px); display: grid; grid-template-rows: 1fr auto;
+  color: var(--marca); --rodape-corpo: 9.3vw;
+}
+html:not(.com-mesa) .rodape { color: var(--marca); }
+.rodape__troca { mix-blend-mode: difference; color: var(--marca); --pilula-cor: var(--marca); --pilula-vazado: #000; }
+
+.rodape__cena { display: flex; align-items: baseline; justify-content: center; align-self: center; padding: 9svh var(--margem) 5svh; }
+.rodape__chamada {
+  position: relative; display: flex; align-items: baseline;
+  font: var(--nome-peso-rodape, 800) var(--rodape-corpo) / 0.76 var(--f-nome); letter-spacing: -0.035em; text-transform: uppercase; white-space: nowrap;
+  -webkit-user-select: none; user-select: none; cursor: default;
+}
+.rodape__palavra { display: inline-block; }
+/* o vão entre as duas palavras, onde o aparelho pousa: ele é mais alto que as letras e cobre um pouco de cada lado.
+   A caixa dele é o objeto de frente (--ap-l × --ap-a, do meta.json); a inclinação (data-giro) é a mesa que dá */
+.rodape__vao { position: relative; display: inline-block; width: 0.86em; height: 0.69em; }
+.rodape__aparelho {
+  position: absolute; left: 50%; top: 50%; height: 2.12em; aspect-ratio: var(--ap-l) / var(--ap-a);
+  transform: translate(-50%, -57%);
+}
+.rodape__aparelho .aparelho__quadro { transform: translateX(-50%) rotate(-14deg); }
+.rodape__aparelho:focus-visible { outline-color: var(--marca); }
+
+/* o e-mail fica colado no fim da palavra, na mesma linha de base; o botão pende logo abaixo dele */
+.rodape__contato { position: relative; margin-left: 12px; }
+.rodape__email { position: relative; display: inline-block; padding: 4px 0 5px; font: 500 20px/1 var(--f-texto); letter-spacing: -0.02em; white-space: nowrap; }
+.rodape__email::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor;
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--sai);
+}
+@media (hover: hover) { .rodape__email:hover::after { transform: scaleX(1); } }
+.rodape__email:focus-visible::after { transform: scaleX(1); }
+.rodape__email:active { opacity: 0.7; }
+.rodape__zap { position: absolute; right: 0; top: calc(100% + 18px); height: 46px; padding: 0 20px 0 22px; font-size: 15px; }
+
+.rodape__pe { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 var(--margem) 30px; }
+/* o logo da marca, chapado e pequeno, sobre a assinatura (ele não entra na mistura: é creme no preto e na mancha) */
+.rodape__firma { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.rodape__logo { width: 168px; height: auto; }
+.rodape__assinatura { font: 600 12px/1.3 var(--f-texto); letter-spacing: 0.02em; text-transform: uppercase; }
+.rodape__redes { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rodape__redes .pilula { height: 38px; padding: 0 15px 0 17px; }
+
+@media (max-width: 760px) {
+  /* celular: as palavras em duas linhas, maiores, com o aparelho na segunda, antes da última palavra; contato e
+     redes em coluna */
+  .rodape { --rodape-corpo: 22.4vw; min-height: 0; }
+  .rodape__cena { flex-direction: column; align-items: center; padding: 92px var(--margem) 44px; }
+  .rodape__chamada { flex-wrap: wrap; justify-content: center; row-gap: 0.16em; }
+  .rodape__palavra:first-child { flex-basis: 100%; text-align: center; }
+  .rodape__vao { width: 1.02em; }
+  .rodape__aparelho { height: 1.94em; transform: translate(-50%, -64%); }
+  .rodape__contato { margin: 64px 0 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+  .rodape__email { font-size: 19px; }
+  .rodape__zap { position: relative; left: auto; top: auto; height: 50px; width: min(320px, 100%); font-size: 16px; }
+  .rodape__pe { flex-direction: column-reverse; align-items: center; gap: 26px; padding-bottom: 28px; text-align: center; }
+  .rodape__firma { align-items: center; }
+  .rodape__redes { flex-wrap: wrap; justify-content: center; gap: 5px; }
+  .rodape__redes .pilula { height: 44px; padding: 0 12px 0 14px; gap: 7px; }
+  /* o alvo do dedo passa de 44 px sem mudar o desenho */
+  .rodape__email::before { content: ""; position: absolute; inset: -8px -6px; }
+}

@@ -1,0 +1,39 @@
+/* Manifesto: no eixo da página, sobre o fundo da marca. Escala de site (docs/escala.md). */
+.manifesto { padding: calc(150 * var(--su)) var(--margem) calc(140 * var(--su)); }
+.manifesto__dentro {
+  max-width: var(--largura); margin-inline: auto; display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.manifesto__rotulo { font-size: 12.5px; height: 34px; padding: 0 13px; }
+.manifesto__frase {
+  margin-top: calc(36 * var(--su)); max-width: 1180px;
+  font: 650 calc(58 * var(--su)) / 1.02 var(--f-texto); font-stretch: 118%; letter-spacing: -0.02em;
+  text-transform: uppercase; text-wrap: balance;
+}
+/* as palavras de cada linha acendem juntas; a linha de cada uma o motion/manifesto.js mede (--linha) */
+.manifesto__palavra { transition: opacity 0.4s var(--sai); transition-delay: calc(var(--linha, 0) * 90ms); }
+.entra .manifesto:not(.is-acesa) .manifesto__palavra { opacity: 0.22; transition: none; }
+.manifesto__texto { margin-top: calc(32 * var(--su)); max-width: 520px; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+
+/* os três números, numa linha, separados por fios pretos */
+.manifesto__numeros {
+  margin: calc(64 * var(--su)) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 900px);
+}
+.manifesto__numero { padding: 4px calc(28 * var(--su)); display: grid; justify-items: center; gap: 12px; }
+.manifesto__numero + .manifesto__numero { border-left: 1px solid var(--tinta); }
+.manifesto__numero dt { font: 700 calc(52 * var(--su)) / 1 var(--f-texto); font-stretch: 125%; letter-spacing: -0.03em; }
+.manifesto__numero dd { margin: 0; max-width: 17em; font: 500 13px/1.4 var(--f-mono); letter-spacing: 0.04em; color: var(--tinta); opacity: 1; text-transform: uppercase; text-wrap: balance; }
+.manifesto__numero { transition: opacity 0.4s var(--sai); transition-delay: calc(var(--linhas, 3) * 90ms + 200ms + var(--i) * 90ms); }
+.manifesto__numero:nth-child(1) { --i: 0; }
+.manifesto__numero:nth-child(2) { --i: 1; }
+.manifesto__numero:nth-child(3) { --i: 2; }
+.entra .manifesto:not(.is-acesa) .manifesto__numero { opacity: 0.22; transition: none; }
+
+@media (max-width: 760px) {
+  .manifesto { padding-block: calc(96 * var(--su)) calc(88 * var(--su)); }
+  .manifesto__frase { margin-top: 24px; font-size: calc(34 * var(--su)); line-height: 1.04; }
+  .manifesto__texto { margin-top: 22px; font-size: 16px; }
+  .manifesto__numeros { margin-top: 40px; grid-template-columns: 1fr; }
+  .manifesto__numero { padding: 18px 0; grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 18px; text-align: left; }
+  .manifesto__numero + .manifesto__numero { border-left: 0; border-top: 1px solid var(--tinta); }
+  .manifesto__numero dt { font-size: 40px; min-width: 2.2em; }
+}

@@ -1,0 +1,86 @@
+/* Trabalhos: seis linhas entre fios pretos de 1 px. Cada linha é um botão que abre a própria linha (a foto grande e o
+   resultado). Com a mesa e mouse, o fundo da linha ativa e a janela da mancha são pintados no canvas
+   (gl/mesa.js): aí o fundo do DOM fica transparente. Sem foto, vale a --cor chapada do projeto. */
+.trabalhos { padding: calc(140 * var(--su)) var(--margem); }
+.trabalhos__dentro { max-width: var(--largura); margin-inline: auto; }
+.trabalhos__apoio { margin: calc(18 * var(--su)) 0 0; font-size: 18px; line-height: 1.4; }
+
+.trabalhos__lista { container-type: inline-size; list-style: none; margin: calc(48 * var(--su)) 0 0; padding: 0; border-bottom: 1px solid var(--tinta); }
+.trabalho { border-top: 1px solid var(--tinta); }
+
+.trabalhos__linha {
+  --mini: calc(112 * var(--su));
+  display: grid; grid-template-columns: var(--mini) minmax(0, 1fr) auto max-content 22px;
+  align-items: center; column-gap: calc(24 * var(--su));
+  width: 100%; padding: calc(12 * var(--su)) calc(16 * var(--su));
+  border: 0; background: transparent; color: var(--tinta); text-align: left; font: inherit; cursor: pointer;
+  transition: background-color 0.16s linear;
+}
+.trabalhos__mini, .trabalhos__foto { display: block; overflow: hidden; background: var(--cor); }
+.trabalhos__mini { width: var(--mini); aspect-ratio: 16 / 10; border-radius: 8px; }
+.trabalhos__mini img, .trabalhos__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.trabalhos__nome {
+  font: 650 calc(56 * var(--su)) / 1 var(--f-nome); font-stretch: 125%; letter-spacing: -0.025em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 0.06em;
+}
+.trabalhos__tipo { font-size: 12px; height: 2.6em; padding: 0 0.75em; letter-spacing: 0.04em; }
+.trabalhos__ramo { justify-self: end; font: 500 12.5px/1 var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+
+/* o "+": dois traços; aberto, o vertical deita e vira "−" */
+.trabalhos__mais { position: relative; width: 22px; height: 22px; justify-self: end; }
+.trabalhos__mais::before, .trabalhos__mais::after {
+  content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: currentColor;
+  transition: transform 0.26s var(--sai);
+}
+.trabalhos__mais::after { transform: rotate(90deg); }
+.trabalhos__linha[aria-expanded='true'] .trabalhos__mais::after { transform: rotate(0deg); }
+
+/* hover e foco: o fundo vira claro; no clique, afunda um nada */
+.trabalhos__linha:focus-visible { outline: 2px solid var(--tinta); outline-offset: -2px; border-radius: 2px; }
+.trabalhos__linha:focus-visible, .trabalhos__linha.is-ativa { background: var(--claro); }
+@media (hover: hover) { .trabalhos__linha:hover { background: var(--claro); } }
+.trabalhos__linha:active .trabalhos__nome { transform: translateY(1px); }
+.trabalhos__linha:active .trabalhos__mini { transform: scale(0.97); }
+.trabalhos__mini { transition: transform 0.12s var(--sai); }
+/* com a janela ligada, o fundo claro e os fios são pintados pela mesa (o DOM taparia a foto da mancha) */
+.tem-janela .trabalhos__lista, .tem-janela .trabalho { border-color: transparent; }
+.tem-janela .trabalhos__linha, .tem-janela .trabalhos__linha:hover, .tem-janela .trabalhos__linha.is-ativa { background: transparent; }
+/* a linha ativa: o nome em branco com diferença, legível sobre o claro e sobre a foto */
+.trabalhos__linha.is-ativa .trabalhos__nome { color: #fff; mix-blend-mode: difference; }
+
+/* a linha aberta: a altura cresce e mostra a foto grande e o resultado */
+.trabalhos__painel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.26s var(--sai), visibility 0s 0.26s; }
+.trabalhos__painel-dentro {
+  overflow: hidden; min-height: 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(40 * var(--su)); align-items: end;
+  padding: 0 calc(16 * var(--su)) 0 calc(152 * var(--su)); /* a foto começa na coluna do nome */
+}
+.trabalho.is-aberta .trabalhos__painel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.26s var(--sai), visibility 0s; }
+/* a foto grande: até 44% da linha e 46% da altura da tela */
+.trabalhos__foto { width: min(44cqi, 46svh * 1.6); aspect-ratio: 16 / 10; border-radius: 12px; margin: calc(8 * var(--su)) 0 calc(28 * var(--su)); }
+.trabalhos__resultado p { margin: 0; }
+.trabalhos__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font: 600 16px/1 var(--f-texto); color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+.trabalhos__link[href=""] { display: none; }
+.trabalhos__resultado {
+  margin: 0 0 calc(28 * var(--su)); max-width: 15em;
+  font: 600 calc(26 * var(--su)) / 1.15 var(--f-texto); font-stretch: 112%; letter-spacing: -0.01em; text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .trabalhos { padding-block: calc(88 * var(--su)); }
+  .trabalhos__apoio { font-size: 16px; margin-top: 12px; }
+  .trabalhos__lista { margin-top: 28px; }
+  .trabalhos__linha {
+    --mini: 64px;
+    grid-template-columns: var(--mini) minmax(0, 1fr) 18px; grid-template-areas: 'mini nome mais' 'mini tipo mais' 'mini ramo mais';
+    column-gap: 14px; row-gap: 7px; padding: 14px 6px;
+  }
+  .trabalhos__mini { grid-area: mini; border-radius: 6px; }
+  .trabalhos__nome { grid-area: nome; font-size: 28px; }
+  .trabalhos__tipo { grid-area: tipo; justify-self: start; font-size: 11px; height: 2.5em; }
+  .trabalhos__ramo { grid-area: ramo; justify-self: start; font-size: 12px; }
+  .trabalhos__mais { grid-area: mais; width: 18px; height: 18px; }
+  .trabalhos__painel-dentro { grid-template-columns: 1fr; padding: 0 6px; }
+  .trabalhos__foto { width: 100%; margin: 4px 0 16px; }
+  .trabalhos__resultado { margin-bottom: 22px; font-size: 19px; }
+}

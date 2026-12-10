@@ -1,0 +1,53 @@
+/* Serviços: o título e a lista à esquerda (~55%), a TV parada à direita. A lista é o seletor de canais da TV
+   (motion/servicos.js): a linha ativa escurece e a etiqueta dela inverte. A caixa da TV é o corpo de frente com as
+   antenas (--ap-l × --ap-a unidades do modelo, do meta.json); --un são os px de uma unidade. */
+.servicos { padding: calc(140 * var(--su)) var(--margem); }
+.servicos__dentro {
+  max-width: var(--largura); margin-inline: auto;
+  display: grid; grid-template-columns: minmax(0, 55%) minmax(0, 1fr); grid-template-areas: 'topo tv' 'lista tv';
+  column-gap: calc(56 * var(--su)); row-gap: calc(48 * var(--su)); align-items: start;
+}
+.servicos__topo { grid-area: topo; }
+.servicos__apoio { margin: calc(18 * var(--su)) 0 0; font-size: 18px; line-height: 1.4; }
+
+.servicos__lista { grid-area: lista; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--tinta); }
+.servicos__lista li { border-top: 1px solid var(--tinta); }
+.servicos__linha {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: calc(20 * var(--su));
+  padding: calc(22 * var(--su)) calc(16 * var(--su)); color: var(--tinta); text-decoration: none;
+  transition: background-color 0.16s linear, color 0.16s linear;
+}
+.servicos__canal { font-size: 12px; height: 2.6em; padding: 0 0.75em; letter-spacing: 0.04em; }
+.servicos__texto { display: grid; gap: 6px; }
+.servicos__nome { font: 650 calc(40 * var(--su)) / 1 var(--f-nome); font-stretch: 118%; letter-spacing: -0.02em; }
+.servicos__frase { font-size: 17px; line-height: 1.35; }
+.servicos__prazo { font: 500 12.5px/1 var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+
+/* a ativa: fundo tinta, texto claro, etiqueta creme; no clique, um lampejo na marca */
+.servicos__linha.is-ativa { background: var(--tinta); color: var(--claro); }
+.servicos__linha.is-ativa .servicos__canal { background: var(--claro); color: var(--tinta); }
+.servicos__linha:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 2px; }
+.servicos__linha:active { background: var(--marca); color: var(--tinta); transition: none; }
+.servicos__linha:active .servicos__canal { background: var(--tinta); color: var(--claro); transition: none; }
+
+.servicos__tv {
+  grid-area: tv; position: relative; align-self: center; justify-self: center;
+  --un: calc(440 * var(--su));
+  width: calc(var(--un) * var(--ap-l)); height: calc(var(--un) * var(--ap-a));
+}
+
+@media (max-width: 760px) {
+  .servicos { padding-block: calc(88 * var(--su)); }
+  .servicos__dentro { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'topo' 'tv' 'lista'; row-gap: calc(32 * var(--su)); }
+  .servicos__apoio { font-size: 16px; margin-top: 12px; }
+  .servicos__tv { --un: min(calc(250 * var(--su)), 64vw); }
+  .servicos__linha {
+    grid-template-columns: auto auto; grid-template-areas: 'canal prazo' 'texto texto'; justify-content: space-between;
+    row-gap: 12px; padding: 16px 14px;
+  }
+  .servicos__canal { grid-area: canal; justify-self: start; }
+  .servicos__prazo { grid-area: prazo; justify-self: end; font-size: 12px; }
+  .servicos__texto { grid-area: texto; }
+  .servicos__nome { font-size: calc(28 * var(--su)); }
+  .servicos__frase { font-size: 15px; }
+}

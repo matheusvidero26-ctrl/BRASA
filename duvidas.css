@@ -1,0 +1,41 @@
+/* Dúvidas: acordeão entre fios pretos; uma resposta aberta por vez. */
+.duvidas { padding: calc(140 * var(--su)) var(--margem) calc(160 * var(--su)); }
+.duvidas__dentro { max-width: var(--largura); margin-inline: auto; }
+.duvidas__lista { list-style: none; margin: calc(48 * var(--su)) 0 0; padding: 0; border-bottom: 1px solid var(--tinta); }
+.duvida { border-top: 1px solid var(--tinta); transition: background-color 0.2s linear; }
+.duvida h3 { font: inherit; }
+.duvida__botao {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%;
+  padding: 26px 16px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+  font: 600 24px/1.15 var(--f-texto); font-stretch: 118%; letter-spacing: -0.01em;
+  -webkit-appearance: none; appearance: none;
+}
+.duvida__botao:focus-visible { outline-offset: -2px; border-radius: 4px; }
+.duvida__botao > span:first-child { transition: transform 0.2s var(--sai); }
+.duvida__botao:active > span:first-child { transform: translateX(3px); }
+@media (hover: hover) { .duvida:hover { background: var(--claro); } }
+.duvida:focus-within { background: var(--claro); }
+
+/* o sinal: dois traços; o de pé deita quando abre (o "+" vira "−") */
+.duvida__sinal { position: relative; flex: none; width: 20px; height: 20px; }
+.duvida__sinal::before, .duvida__sinal::after {
+  content: ''; position: absolute; left: 0; top: 9px; width: 20px; height: 2px; background: currentColor;
+  transition: transform 0.24s var(--sai);
+}
+.duvida__sinal::after { transform: rotate(90deg); }
+.duvida__botao[aria-expanded='true'] .duvida__sinal::after { transform: rotate(0deg); }
+
+/* a resposta: a altura abre pela grade (0fr → 1fr), em 240 ms */
+.duvida__resposta { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.24s var(--sai), visibility 0s 0.24s; visibility: hidden; }
+.duvida__resposta > div { overflow: hidden; min-height: 0; }
+.duvida__resposta p { max-width: 640px; padding: 0 16px 28px; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.duvida.is-aberta .duvida__resposta { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.24s var(--sai), visibility 0s; }
+
+@media (max-width: 760px) {
+  .duvidas { padding-block: calc(88 * var(--su)) calc(96 * var(--su)); }
+  .duvidas__lista { margin-top: 28px; }
+  .duvida__botao { padding: 20px 6px; font-size: 19px; gap: 16px; }
+  .duvida__sinal { width: 16px; height: 16px; }
+  .duvida__sinal::before, .duvida__sinal::after { width: 16px; top: 7px; }
+  .duvida__resposta p { padding: 0 6px 22px; font-size: 16px; }
+}

@@ -1,0 +1,78 @@
+/* Hero: cena. O nome, gigante, vai de margem a margem e ocupa boa parte da altura; o aparelho fica na frente, no
+   meio, com o pé perto do fim da tela, cobrindo o miolo da palavra (o alto das letras aparece acima dele). O
+   complemento do nome é um adesivo colado sobre a palavra; a frase vai sob a primeira letra, à esquerda.
+   Quem desenha o nome, a frase e o aparelho é a mesa (src/gl/): aqui ficam as caixas, que ela mede.
+
+   O nome: o motion/nome.js mede a TINTA e acerta --nome-corpo (limitado pela largura entre as margens e pela altura
+   --tinta-altura), --nome-esq e --nome-topo (para a tinta cair entre as margens, com o alto em --tinta-topo),
+   --nome-base, --tinta-esq, --tinta-base e --tinta-pe. Os valores daqui são os de reserva, sem JS.
+
+   O aparelho: --ap-l e --ap-a são a largura do corpo e a altura com as antenas, em unidades do modelo (vêm do
+   meta.json dele, pelo style da seção); --un são os px de uma unidade. O conjunto ocupa --ap-altura da tela, com
+   teto na largura. */
+.hero {
+  position: relative; height: 100svh; min-height: 560px;
+  --margem-esq: 0.05; --margem-dir: 0.05; /* do nome, em frações da largura da tela */
+  --tinta-altura: 0.6; /* teto da tinta do nome (do alto do "l" ao pé do "p"), em fração da altura */
+  --tinta-topo: 0.155; /* onde começa a tinta do nome, em fração da altura */
+  --ap-altura: 0.7; /* o aparelho com as antenas, em fração da altura da tela */
+  --ap-corpo: 0.75; /* altura do corpo do aparelho, sem as antenas, em unidades dele (a mesa corrige pelo atlas) */
+  --ap-eixo: 50%; /* onde fica o meio do aparelho */
+  --ap-pe: max(24px, 3.6svh); /* folga embaixo dele */
+  --un: min(46vw / var(--ap-l), 100svh * var(--ap-altura) / var(--ap-a));
+  --ap-alto: calc(100svh - var(--ap-pe) - var(--un) * var(--ap-corpo)); /* o alto do corpo */
+}
+
+.hero__bloco { position: absolute; left: var(--nome-esq, 4vw); top: var(--nome-topo, 12svh); }
+.hero__nome {
+  width: max-content; font: var(--nome-peso, 900) var(--nome-corpo, 40vw) / 0.74 var(--f-nome); white-space: nowrap;
+  -webkit-user-select: none; user-select: none; cursor: default; /* é cenário: não se seleciona */
+}
+.hero__um { display: inline-block; font-stretch: 125%; letter-spacing: -0.035em; }
+html:not(.com-mesa) .hero__nome { color: var(--tinta); }
+
+/* a frase: caixa alta pequena, em duas linhas, sob a primeira letra, pendurada na linha de base */
+.hero__frase {
+  position: absolute; left: calc(var(--tinta-esq, 5vw) + 3px); top: calc(var(--tinta-base, 70svh) + 18px);
+  max-width: 21em; font: 600 12px/1.38 var(--f-texto); letter-spacing: 0.03em; text-transform: uppercase; text-wrap: balance;
+}
+html:not(.com-mesa) .hero__frase { color: var(--tinta); }
+
+/* A caixa do aparelho: o corpo de frente com as antenas (--ap-l × --ap-a unidades), com o alto do corpo em --ap-alto
+   e o meio em --ap-eixo. A mesa pousa o desenho nela pelo meio da base. */
+.hero__aparelho {
+  position: absolute; left: calc(var(--ap-eixo) - var(--un) * var(--ap-l) / 2);
+  top: calc(var(--ap-alto) + var(--un) * (var(--ap-corpo) - var(--ap-a)));
+  width: calc(var(--un) * var(--ap-l)); height: calc(var(--un) * var(--ap-a));
+}
+
+/* O adesivo: uma etiqueta creme (sobre a letra preta), retangular, com o fio preto por dentro e a estrela do logo antes da palavra. O meio
+   dele fica no ponto que o nome.js acerta; o giro vem do config.js. Escala com a largura da tela (~52 px em 1440).
+   A abertura só mexe em --adesivo-alfa e --adesivo-dy: aparece com um deslize curto, sem mola. */
+.hero__adesivo {
+  position: absolute; left: 78%; top: 62%; z-index: 1; pointer-events: none;
+  font-size: calc(100vw * 18 / 1440); height: calc(100vw * 52 / 1440);
+  /* --cam-x, --cam-y e --cam-s: a câmera do hero (src/gl/camera.js) leva o adesivo junto com o ponto do nome */
+  transform: translate(var(--cam-x, 0px), var(--cam-y, 0px)) translate(-50%, calc(-50% + var(--adesivo-dy, 0px))) rotate(var(--giro, -8deg)) scale(var(--cam-s, 1));
+  opacity: var(--adesivo-alfa, 1);
+  background: var(--claro); color: var(--tinta);
+}
+.hero__adesivo[hidden] { display: none; }
+html.abrindo .hero__adesivo { opacity: var(--adesivo-alfa, 0); }
+
+@media (max-width: 760px) {
+  /* celular: coluna. O nome de margem a margem no alto, a frase logo abaixo e o aparelho, quase da largura da tela,
+     no meio do que sobra; o adesivo segue preso à palavra */
+  .hero {
+    min-height: 560px; --margem-esq: 0.05; --margem-dir: 0.05; --tinta-topo: 0.13;
+    --ap-pe: max(16px, 2.6svh);
+    --ap-livre: calc(var(--tinta-base, 40svh) + 70px); /* onde acaba o bloco do nome e da frase */
+    --un: min(86vw / var(--ap-l), (100svh - var(--ap-livre) - var(--ap-pe)) / var(--ap-a));
+    --ap-eixo: 50%;
+    /* o alto do corpo: o aparelho inteiro fica no meio do espaço entre a frase e o pé */
+    --ap-alto: calc(var(--ap-livre) + (100svh - var(--ap-livre) - var(--ap-pe) - var(--un) * var(--ap-a)) / 2 + var(--un) * (var(--ap-a) - var(--ap-corpo)));
+  }
+  .hero__frase { right: var(--margem); max-width: 22em; font-size: 11.5px; }
+  /* o adesivo não encolhe abaixo de 11 px de texto; a altura acompanha a proporção 52/18 */
+  .hero__adesivo { font-size: max(11px, calc(100vw * 18 / 1440)); height: max(32px, calc(100vw * 52 / 1440)); }
+}

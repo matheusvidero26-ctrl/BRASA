@@ -1,0 +1,158 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+/* com a barra de rolagem própria no ar (motion/rolo.js), a nativa some: a mesa vai de borda a borda */
+html.tem-rolo { scrollbar-width: none; }
+html.tem-rolo::-webkit-scrollbar { display: none; }
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
+body {
+  margin: 0;
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; }
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure { margin: 0; padding: 0; }
+::selection { background: rgb(120 120 128 / 0.42); }
+
+/* A mesa: um canvas atrás do conteúdo que pinta o fundo de cada faixa, a mancha do cursor, os textos marcados com
+   data-tinta e os aparelhos (src/gl/mesa.js). No computador ela fica presa à tela; no toque ela anda colada à página (a rolagem
+   nativa não espera o JS) e o JS só a reposiciona. Enquanto não desenhou o primeiro quadro, fica invisível.
+   Ela vai ATRÁS de tudo com z-index negativo, e o conteúdo fica sem z-index: quem usa mix-blend-mode (a barra, os
+   links do rodapé) precisa misturar com a mesa, e um z-index num pai isolaria a mistura. */
+.mesa { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; visibility: hidden; }
+.mesa.is-colada { position: absolute; }
+.mesa.is-pronta { visibility: visible; }
+html:not(.com-mesa) .mesa { display: none; }
+
+/* Faixas: com a mesa, o fundo é dela. Sem ela (sem WebGL2, com movimento reduzido ou se o JS não subir), o fundo
+   vem daqui e a página fica estática. */
+html:not(.com-mesa) [data-faixa='hero'] { background: var(--marca); }
+html:not(.com-mesa) [data-faixa='destaque'] { background: var(--marca); }
+html:not(.com-mesa) [data-faixa='conteudo'] { background: var(--papel); }
+html:not(.com-mesa) [data-faixa='rodape'] { background: var(--tinta); }
+
+/* Aparelho: a caixa de um aparelho da mesa (data-aparelho; o desenho é dela, src/gl/estante.js). É um botão sem
+   cara: o mouse não o enxerga (para o cursor e o clique vale a silhueta desenhada, que a mesa confere) e o teclado,
+   sim, com o contorno no foco. Sem a mesa, o filho mostra o quadro de repouso recortado do atlas (o recorte vem do
+   meta.json, pelo style): a caixa é só o objeto, e o quadro do atlas tem uma folga em volta dele. */
+.aparelho {
+  display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  -webkit-appearance: none; appearance: none; pointer-events: none;
+}
+.aparelho:focus-visible { outline: 2px solid var(--claro); outline-offset: 10px; border-radius: 20px; }
+.aparelho__quadro { position: absolute; left: 50%; bottom: -9%; height: 116%; transform: translateX(-50%); background-repeat: no-repeat; }
+.com-mesa .aparelho__quadro { display: none; }
+/* o cursor em cima de um aparelho */
+html.no-aparelho, html.no-aparelho * { cursor: pointer; }
+
+/* Tinta: os textos com data-tinta existem no DOM (leitor de tela, busca, seleção), mas quem os desenha é a mesa,
+   para poderem trocar de cor dentro da mancha. Aqui eles só ficam transparentes. As ligaduras ficam desligadas porque a
+   mesa desenha letra por letra, na posição que o navegador deu a cada uma. */
+[data-tinta] { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }
+.com-mesa [data-tinta] { color: transparent; }
+
+.titulo {
+  font: 650 calc(60 * var(--su)) / 0.98 var(--f-nome);
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .titulo { font-size: calc(38 * var(--su)); }
+}
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+
+/* texto só para leitor de tela */
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* link para pular a navegação (aparece só no foco do teclado) */
+.pular {
+  position: fixed; left: 12px; top: 12px; z-index: 100; padding: 10px 16px; border-radius: 999px;
+  background: var(--tinta); color: var(--claro); font-size: 14px; font-weight: 600;
+  transform: translateY(-160%); transition: transform 0.25s var(--sai);
+}
+.pular:focus-visible { transform: none; }
+
+/* Etiqueta: retângulo preto com um fio creme de 1 px por dentro, a 3 px da borda, e texto creme em caixa alta na
+   Archivo larga. Nos links: no hover inverte (fundo creme, texto e fio pretos); no clique afunda 1 px. */
+.etiqueta {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  height: 2.9em; padding: 0 0.95em; border-radius: 6px; background: var(--tinta); color: var(--claro);
+  font: 700 1em/1 var(--f-texto); font-stretch: 125%; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  -webkit-user-select: none; user-select: none;
+  transition: background-color 0.18s linear, color 0.18s linear, transform 0.12s var(--sai);
+}
+.etiqueta::after {
+  content: ''; position: absolute; inset: 3px; border: 1px solid currentColor; border-radius: 3px; pointer-events: none;
+}
+.etiqueta__estrela { width: 0.95em; height: 0.95em; flex: none; fill: currentColor; }
+a.etiqueta:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 6px; }
+a.etiqueta:active { transform: translateY(1px); }
+@media (hover: hover) { a.etiqueta:hover { background: var(--claro); color: var(--tinta); } }
+
+/* Pílula: o botão da casa. Contorno fino e, no hover e no foco, enche de dentro para fora (um círculo que cresce do
+   meio) enquanto o texto vaza. A variante cheia faz o caminho contrário: o enchimento se recolhe para o meio e some.
+   Quem usa define --pilula-cor (o contorno e o enchimento) e --pilula-vazado (a cor do texto sobre o enchimento). */
+.pilula {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 38px; padding: 0 19px; border: 1.5px solid currentColor; border-radius: 999px;
+  font: 600 14px/1 var(--f-texto); letter-spacing: 0.01em; white-space: nowrap;
+  color: var(--pilula-cor, var(--tinta));
+  transition: transform 0.2s var(--sai);
+}
+.pilula::before {
+  content: ''; position: absolute; inset: -1.5px; z-index: -1; border-radius: inherit; background: currentColor;
+  clip-path: circle(0% at 50% 50%); transition: clip-path 0.5s var(--sai);
+}
+.pilula > * { transition: color 0.22s linear; }
+.pilula--cheia::before { clip-path: circle(75% at 50% 50%); }
+.pilula--cheia > * { color: var(--pilula-vazado, var(--papel)); }
+.pilula:active { transform: scale(0.955); }
+.pilula:focus-visible { border-radius: 999px; }
+@media (hover: hover) {
+  .pilula:hover::before { clip-path: circle(75% at 50% 50%); }
+  .pilula:hover > * { color: var(--pilula-vazado, var(--papel)); }
+  .pilula--cheia:hover::before { clip-path: circle(0% at 50% 50%); }
+  .pilula--cheia:hover > * { color: inherit; }
+}
+.pilula:focus-visible::before { clip-path: circle(75% at 50% 50%); }
+.pilula:focus-visible > * { color: var(--pilula-vazado, var(--papel)); }
+.pilula--cheia:focus-visible::before { clip-path: circle(0% at 50% 50%); }
+.pilula--cheia:focus-visible > * { color: inherit; }
+
+/* seta que sai pelo canto e volta pelo outro (duas setas empilhadas na mesma caixa) */
+.seta { position: relative; display: block; width: 11px; height: 11px; overflow: hidden; }
+.seta svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 0.45s var(--sai); }
+.seta svg + svg { transform: translate(-120%, 120%); }
+@media (hover: hover) {
+  a:hover > .seta svg:first-child { transform: translate(120%, -120%); }
+  a:hover > .seta svg + svg { transform: none; }
+}
+a:focus-visible > .seta svg:first-child { transform: translate(120%, -120%); }
+a:focus-visible > .seta svg + svg { transform: none; }
+
+/* barra de rolagem própria (motion/rolo.js): só o polegar, que troca de cor sobre o rodapé */
+.rolo { position: fixed; top: 6px; right: 3px; bottom: 6px; width: 12px; z-index: 60; pointer-events: none; }
+.rolo.is-nada { display: none; }
+.rolo__polegar {
+  position: absolute; top: 0; right: 0; width: 4px; border-radius: 4px; background: rgb(10 9 7 / 0.5);
+  opacity: 0; transition: opacity 0.45s linear, width 0.2s var(--sai); pointer-events: auto; cursor: grab; touch-action: none;
+}
+html[data-faixa='rodape'] .rolo__polegar { background: rgb(252 243 234 / 0.55); }
+.rolo.is-vista .rolo__polegar, .rolo.is-arrasto .rolo__polegar { opacity: 1; }
+.rolo.is-arrasto .rolo__polegar { cursor: grabbing; width: 7px; }
+@media (hover: hover) { .rolo__polegar:hover { opacity: 1; width: 7px; } }
+
+/* movimento reduzido: sem transição nenhuma (com uma duração mínima no lugar de "none", toda mudança de estilo
+   ainda levaria um instante para valer, e o JS que mede o nome leria o tamanho antigo) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

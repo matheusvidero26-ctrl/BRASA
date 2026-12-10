@@ -1,0 +1,12 @@
+<!-- Processo: quatro dias, quatro células entre fios. Entram uma a uma quando a seção chega (motion/entrada.js) -->
+<section class="processo" id="processo" data-faixa="conteudo" aria-labelledby="processo-titulo">
+  <div class="processo__dentro">
+    <h2 class="processo__titulo titulo" id="processo-titulo">{{processo.titulo}}</h2>
+    <ol class="processo__etapas" data-entra>
+      <li class="processo__etapa"><span class="processo__dia etiqueta">{{processo.etapas.0.dia}}</span><h3>{{processo.etapas.0.titulo}}</h3><p>{{processo.etapas.0.texto}}</p></li>
+      <li class="processo__etapa"><span class="processo__dia etiqueta">{{processo.etapas.1.dia}}</span><h3>{{processo.etapas.1.titulo}}</h3><p>{{processo.etapas.1.texto}}</p></li>
+      <li class="processo__etapa"><span class="processo__dia etiqueta">{{processo.etapas.2.dia}}</span><h3>{{processo.etapas.2.titulo}}</h3><p>{{processo.etapas.2.texto}}</p></li>
+      <li class="processo__etapa"><span class="processo__dia etiqueta">{{processo.etapas.3.dia}}</span><h3>{{processo.etapas.3.titulo}}</h3><p>{{processo.etapas.3.texto}}</p></li>
+    </ol>
+  </div>
+</section>

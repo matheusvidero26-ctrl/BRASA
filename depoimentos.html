@@ -1,0 +1,43 @@
+<!-- Depoimentos: a seção prende na tela e a rolagem dá os cartões, um por vez (motion/pilha.js). O título fica à
+     esquerda; à direita, o baralho: cada cartão é a fachada do cliente, com a frase dele por cima. O próximo sobe de
+     baixo inclinado e desfocado e assenta reto e nítido; os de baixo recuam, sobem um pouco e escurecem. Depois do
+     último, a página segue. Embaixo, fora do trecho preso, as marcas dos clientes entre dois fios -->
+<section class="depoimentos" id="depoimentos" data-faixa="conteudo" aria-labelledby="depoimentos-titulo">
+  <div class="depoimentos__trilho" style="--cartoes: 3">
+    <div class="depoimentos__palco">
+      <div class="depoimentos__cabeca">
+        <h2 class="titulo" id="depoimentos-titulo">{{depoimentos.titulo}}</h2>
+        <p class="depoimentos__linha">{{depoimentos.linha}}</p>
+        <p class="depoimentos__conta" aria-hidden="true"><span class="depoimentos__atual">01</span><span class="depoimentos__barra"><span class="depoimentos__cheio"></span></span><span>03</span></p>
+      </div>
+      <div class="baralho">
+        <figure class="cartao" style="--i: 0">
+          <img class="cartao__foto" src="casos/{{depoimentos.lista.0.slug}}-fachada.webp" alt="" width="896" height="1120" decoding="async">
+          <span class="cartao__veu" aria-hidden="true"></span>
+          <blockquote class="cartao__frase"><p>{{depoimentos.lista.0.frase}}</p></blockquote>
+          <figcaption class="cartao__pe"><span class="cartao__quem">{{depoimentos.lista.0.pessoa}} · {{depoimentos.lista.0.negocio}}</span><span class="cartao__marca etiqueta">{{depoimentos.lista.0.marca}}</span></figcaption>
+        </figure>
+        <figure class="cartao" style="--i: 1">
+          <img class="cartao__foto" src="casos/{{depoimentos.lista.1.slug}}-fachada.webp" alt="" width="896" height="1120" loading="lazy" decoding="async">
+          <span class="cartao__veu" aria-hidden="true"></span>
+          <blockquote class="cartao__frase"><p>{{depoimentos.lista.1.frase}}</p></blockquote>
+          <figcaption class="cartao__pe"><span class="cartao__quem">{{depoimentos.lista.1.pessoa}} · {{depoimentos.lista.1.negocio}}</span><span class="cartao__marca etiqueta">{{depoimentos.lista.1.marca}}</span></figcaption>
+        </figure>
+        <figure class="cartao" style="--i: 2">
+          <img class="cartao__foto" src="casos/{{depoimentos.lista.2.slug}}-fachada.webp" alt="" width="896" height="1120" loading="lazy" decoding="async">
+          <span class="cartao__veu" aria-hidden="true"></span>
+          <blockquote class="cartao__frase"><p>{{depoimentos.lista.2.frase}}</p></blockquote>
+          <figcaption class="cartao__pe"><span class="cartao__quem">{{depoimentos.lista.2.pessoa}} · {{depoimentos.lista.2.negocio}}</span><span class="cartao__marca etiqueta">{{depoimentos.lista.2.marca}}</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <ul class="marcas" aria-label="{{depoimentos.marcas}}">
+    <li class="marcas__nome marcas__nome--0">{{projetos.0.nome}}</li>
+    <li class="marcas__nome marcas__nome--1">{{projetos.1.nome}}</li>
+    <li class="marcas__nome marcas__nome--2">{{projetos.2.nome}}</li>
+    <li class="marcas__nome marcas__nome--3">{{projetos.3.nome}}</li>
+    <li class="marcas__nome marcas__nome--4">{{projetos.4.nome}}</li>
+    <li class="marcas__nome marcas__nome--5">{{projetos.5.nome}}</li>
+  </ul>
+</section>

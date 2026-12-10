@@ -1,0 +1,11 @@
+/* Abertura: preto, e a estrela do logo nasce de um ponto no meio e pulsa (o HTML e o estilo crítico dela estão no
+   index.html, para a primeira pintura). Quando tudo chegou, ela encolhe de volta ao ponto e some, e a retícula cresce
+   do mesmo lugar; daí em diante quem conta a história é a mesa (retícula, letras, aparelho) e o adesivo e o
+   motion/abertura.js só marca os instantes. A frase e a barra entram no fim. Durante a abertura a página não rola. */
+html.abrindo { overflow: hidden; }
+.abre__simbolo { transition: transform 0.3s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.12s linear 0.2s; }
+.abre.is-indo .abre__simbolo { transform: scale(0.06); opacity: 0; }
+.abre.is-indo .abre__estrela { animation-play-state: paused; }
+
+.com-mesa .barra > * { transition: opacity 0.5s linear, transform 0.7s var(--sai-forte); }
+.abrindo:not(.abre-barra) .barra > * { opacity: 0; transform: translateY(-14px); }

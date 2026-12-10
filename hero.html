@@ -1,0 +1,17 @@
+<section class="hero" id="topo" data-faixa="hero" style="--ap-l: {{aparelhos.hero.largura}}; --ap-a: {{aparelhos.hero.altura}}">
+  <!-- o nome gigante, de margem a margem, atrás do aparelho. Com a mesa, quem desenha é ela (data-tinta); o nome
+       para leitor de tela é o texto escondido -->
+  <div class="hero__bloco">
+    <h1 class="hero__nome">
+      <span class="so-leitor">{{marca.completo}}</span>
+      <span class="hero__um" data-tinta="nome" data-cores="tinta,claro" aria-hidden="true">{{marca.nome}}</span>
+    </h1>
+  </div>
+  <p class="hero__frase" data-tinta="frase">{{hero.frase}}</p>
+  <!-- o aparelho: a caixa dele (o corpo de frente, com as antenas) é um botão, para o teclado; com o mouse, vale a
+       silhueta desenhada (src/gl/estante.js). O filho é o quadro de repouso, para a página sem a mesa -->
+  <button class="hero__aparelho aparelho" type="button" data-aparelho="hero" data-modelo="{{aparelhos.hero.nome}}" data-cedo aria-label="{{hero.aparelho}}"><span class="aparelho__quadro" style="{{aparelhos.hero.quadro}}"></span></button>
+  <!-- o complemento do nome, numa etiqueta colada em cima da palavra (é DOM comum, não muda de cor na mancha). O
+       motion/nome.js prende ela à tinta do nome, na âncora do config.js -->
+  <span class="hero__adesivo etiqueta" aria-hidden="true"><svg class="etiqueta__estrela" viewBox="0 0 100 100"><path d="{{logo.estrela.d}}"/></svg>{{marca.complemento}}</span>
+</section>

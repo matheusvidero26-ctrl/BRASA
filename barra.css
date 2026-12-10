@@ -1,0 +1,41 @@
+/* O topo não é cena: px fixos, na escala de site (docs/escala.md). Margem igual à do conteúdo.
+   A <header> não tem caixa própria: o logo e a nav ficam presos à tela cada um por si, para só o logo usar
+   mix-blend-mode (um pai fixo isolaria a mistura). O logo é a marca em difference: sobre a marca vira preto, sobre
+   o preto (a mancha no hero, o rodapé) vira a marca. Nas faixas de papel o JS (motion/barra.js) marca
+   data-sobre="conteudo" e o logo fica em tinta, sem mistura. A nav são etiquetas pretas, iguais em toda faixa. */
+.barra { --barra-topo: 20px; }
+.barra__marca, .barra__nav { position: fixed; z-index: 20; top: var(--barra-topo); }
+
+/* o logo: 110 px de largura (o desenho tem 1039 × 656). No hover e no foco ele inclina e cresce um nada, como quem
+   sintoniza; no clique, afunda. */
+.barra__marca {
+  left: var(--margem); display: block; margin: -8px 0 0 -4px; padding: 4px; border-radius: 12px;
+  color: var(--marca); mix-blend-mode: difference;
+}
+.barra[data-sobre='conteudo'] .barra__marca { mix-blend-mode: normal; color: var(--tinta); }
+/* a barra atravessando a emenda entre o papel e o rodapé: a marca lê nos dois */
+.barra[data-sobre='emenda'] .barra__marca { mix-blend-mode: normal; }
+.logotipo { display: block; width: 120px; height: auto; aspect-ratio: 3.7407; fill: currentColor; overflow: visible; transition: transform 0.45s var(--sai-forte); }
+@media (hover: hover) { .barra__marca:hover .logotipo { transform: rotate(-5deg) scale(1.06); } }
+.barra__marca:focus-visible .logotipo { transform: rotate(-5deg) scale(1.06); }
+.barra__marca:focus-visible { outline-offset: 4px; border-radius: 12px; }
+.barra__marca:active .logotipo { transform: scale(0.9); }
+
+.barra__nav { right: var(--margem); display: flex; gap: 6px; }
+.barra__nav .etiqueta { height: 36px; padding: 0 15px; font-size: 12.5px; letter-spacing: 0.05em; }
+
+@media (max-width: 760px) {
+  .barra { --barra-topo: 14px; }
+  /* celular: etiquetas mais justas (Archivo menos larga) e logo menor, para sobrar ≥ 12 px entre os dois */
+  .barra__nav { gap: 4px; }
+  .barra__nav .etiqueta { height: 30px; padding: 0 8px; font-size: 11px; font-stretch: 100%; letter-spacing: 0.03em; }
+  /* área de toque invisível: 30 + 2 × 5 = 40 px de altura */
+  .barra__nav .etiqueta::before { content: ''; position: absolute; inset: -5px 0; }
+  .barra__marca { margin-top: -4px; }
+  .logotipo { width: 84px; }
+}
+@media (max-width: 359px) {
+  .barra__nav .etiqueta { padding: 0 6px; letter-spacing: 0.01em; }
+}
+/* sobre o preto do rodapé, o anel do foco vai em creme */
+.barra[data-sobre='rodape'] a.etiqueta:focus-visible, .barra[data-sobre='emenda'] a.etiqueta:focus-visible { outline-color: var(--claro); }

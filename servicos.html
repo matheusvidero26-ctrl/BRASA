@@ -1,0 +1,38 @@
+<!-- Serviços: a lista é o seletor de canais da TV ao lado (motion/servicos.js); cada linha leva ao WhatsApp -->
+<section class="servicos" id="servicos" data-faixa="conteudo">
+  <div class="servicos__dentro">
+    <header class="servicos__topo">
+      <h2 class="titulo">{{servicos.titulo}}</h2>
+      <p class="servicos__apoio">{{servicos.apoio}}</p>
+    </header>
+    <ol class="servicos__lista">
+      <li><a class="servicos__linha" href="https://wa.me/{{rodape.whatsapp}}?text={{servicos.itens.0.mensagem|url}}" target="_blank" rel="noopener">
+        <span class="servicos__canal etiqueta">{{servicos.itens.0.canal}}</span>
+        <span class="servicos__texto"><span class="servicos__nome">{{servicos.itens.0.nome}}</span><span class="servicos__frase">{{servicos.itens.0.frase}}</span></span>
+        <span class="servicos__prazo">{{servicos.itens.0.prazo}}</span>
+      </a></li>
+      <li><a class="servicos__linha" href="https://wa.me/{{rodape.whatsapp}}?text={{servicos.itens.1.mensagem|url}}" target="_blank" rel="noopener">
+        <span class="servicos__canal etiqueta">{{servicos.itens.1.canal}}</span>
+        <span class="servicos__texto"><span class="servicos__nome">{{servicos.itens.1.nome}}</span><span class="servicos__frase">{{servicos.itens.1.frase}}</span></span>
+        <span class="servicos__prazo">{{servicos.itens.1.prazo}}</span>
+      </a></li>
+      <li><a class="servicos__linha" href="https://wa.me/{{rodape.whatsapp}}?text={{servicos.itens.2.mensagem|url}}" target="_blank" rel="noopener">
+        <span class="servicos__canal etiqueta">{{servicos.itens.2.canal}}</span>
+        <span class="servicos__texto"><span class="servicos__nome">{{servicos.itens.2.nome}}</span><span class="servicos__frase">{{servicos.itens.2.frase}}</span></span>
+        <span class="servicos__prazo">{{servicos.itens.2.prazo}}</span>
+      </a></li>
+      <li><a class="servicos__linha" href="https://wa.me/{{rodape.whatsapp}}?text={{servicos.itens.3.mensagem|url}}" target="_blank" rel="noopener">
+        <span class="servicos__canal etiqueta">{{servicos.itens.3.canal}}</span>
+        <span class="servicos__texto"><span class="servicos__nome">{{servicos.itens.3.nome}}</span><span class="servicos__frase">{{servicos.itens.3.frase}}</span></span>
+        <span class="servicos__prazo">{{servicos.itens.3.prazo}}</span>
+      </a></li>
+      <li><a class="servicos__linha" href="https://wa.me/{{rodape.whatsapp}}?text={{servicos.itens.4.mensagem|url}}" target="_blank" rel="noopener">
+        <span class="servicos__canal etiqueta">{{servicos.itens.4.canal}}</span>
+        <span class="servicos__texto"><span class="servicos__nome">{{servicos.itens.4.nome}}</span><span class="servicos__frase">{{servicos.itens.4.frase}}</span></span>
+        <span class="servicos__prazo">{{servicos.itens.4.prazo}}</span>
+      </a></li>
+    </ol>
+    <!-- a TV: quem desenha é a mesa (gl/estante.js); a tela dela é só desta seção (gl/tela-canais.js) -->
+    <div class="servicos__tv aparelho" data-aparelho="servicos" data-modelo="{{aparelhos.servicos.nome}}" aria-hidden="true" style="--ap-l: {{aparelhos.servicos.largura}}; --ap-a: {{aparelhos.servicos.altura}}"><span class="aparelho__quadro" style="{{aparelhos.servicos.quadro}}"></span></div>
+  </div>
+</section>

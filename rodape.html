@@ -1,0 +1,22 @@
+<footer class="rodape" id="contato" data-faixa="rodape">
+  <div class="rodape__cena">
+    <h2 class="rodape__chamada" aria-label="{{rodape.chamada.0}} {{rodape.chamada.1}}">
+      <span class="rodape__palavra" data-tinta="chamada-1">{{rodape.chamada.0}}</span><span class="rodape__vao"><button class="rodape__aparelho aparelho" type="button" data-aparelho="rodape" data-modelo="{{aparelhos.rodape.nome}}" data-giro="-14" aria-label="{{rodape.aparelho}}" style="--ap-l: {{aparelhos.rodape.largura}}; --ap-a: {{aparelhos.rodape.altura}}"><span class="aparelho__quadro" style="{{aparelhos.rodape.quadro}}"></span></button></span><span class="rodape__palavra" data-tinta="chamada-2">{{rodape.chamada.1}}</span>
+    </h2>
+    <div class="rodape__contato rodape__troca">
+      <a class="pilula rodape__zap" href="https://wa.me/{{rodape.whatsapp}}?text={{rodape.mensagem|url}}" target="_blank" rel="noopener">
+        <span>{{rodape.botao}}</span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <div class="rodape__pe">
+    <div class="rodape__firma">
+      <img class="rodape__logo" src="/logo.svg" width="168" height="45" alt="" loading="lazy" decoding="async">
+      <p class="rodape__assinatura rodape__troca">{{rodape.assinatura.0}}<br>{{rodape.assinatura.1}}</p>
+    </div>
+    <ul class="rodape__redes rodape__troca" aria-label="Redes">
+      <li><a class="pilula pilula--cheia" href="{{rodape.redes.0.url}}" target="_blank" rel="noopener"><span>{{rodape.redes.0.nome}}</span><span class="seta" aria-hidden="true"><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg><svg viewBox="0 0 11 11" fill="none"><path d="M1.5 9.5 9.5 1.5M3 1.5h6.5V8" stroke="currentColor" stroke-width="1.6"/></svg></span></a></li>
+    </ul>
+  </div>
+</footer>

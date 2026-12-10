@@ -1,0 +1,207 @@
+<!-- Trabalhos: uma linha por projeto (abre e fecha a própria linha). Com mouse, a mancha do cursor vira uma janela
+     para a foto do projeto sob ele (gl/mesa.js, motion/trabalhos.js). -->
+<section class="trabalhos" id="trabalhos" data-faixa="conteudo" data-janela>
+  <div class="trabalhos__dentro">
+    <header class="trabalhos__topo">
+      <h2 class="titulo">{{trabalhos.titulo}}</h2>
+      <p class="trabalhos__apoio">{{trabalhos.apoio}}</p>
+    </header>
+    <ol class="trabalhos__lista">
+      <li class="trabalho" style="--cor: {{projetos.0.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-0" data-i="0">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.0.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.0.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.0.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.0.ramo}} · {{projetos.0.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-0"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.0.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.0.resultado}}</p><a class="trabalhos__link" href="{{projetos.0.link}}" target="_blank" rel="noopener">{{projetos.0.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.1.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-1" data-i="1">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.1.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.1.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.1.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.1.ramo}} · {{projetos.1.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-1"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.1.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.1.resultado}}</p><a class="trabalhos__link" href="{{projetos.1.link}}" target="_blank" rel="noopener">{{projetos.1.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.2.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-2" data-i="2">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.2.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.2.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.2.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.2.ramo}} · {{projetos.2.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-2"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.2.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.2.resultado}}</p><a class="trabalhos__link" href="{{projetos.2.link}}" target="_blank" rel="noopener">{{projetos.2.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.3.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-3" data-i="3">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.3.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.3.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.3.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.3.ramo}} · {{projetos.3.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-3"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.3.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.3.resultado}}</p><a class="trabalhos__link" href="{{projetos.3.link}}" target="_blank" rel="noopener">{{projetos.3.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.4.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-4" data-i="4">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.4.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.4.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.4.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.4.ramo}} · {{projetos.4.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-4"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.4.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.4.resultado}}</p><a class="trabalhos__link" href="{{projetos.4.link}}" target="_blank" rel="noopener">{{projetos.4.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.5.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-5" data-i="5">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.5.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.5.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.5.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.5.ramo}} · {{projetos.5.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-5"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.5.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.5.resultado}}</p><a class="trabalhos__link" href="{{projetos.5.link}}" target="_blank" rel="noopener">{{projetos.5.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.6.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-6" data-i="6">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.6.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.6.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.6.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.6.ramo}} · {{projetos.6.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-6"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.6.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.6.resultado}}</p><a class="trabalhos__link" href="{{projetos.6.link}}" target="_blank" rel="noopener">{{projetos.6.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.7.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-7" data-i="7">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.7.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.7.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.7.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.7.ramo}} · {{projetos.7.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-7"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.7.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.7.resultado}}</p><a class="trabalhos__link" href="{{projetos.7.link}}" target="_blank" rel="noopener">{{projetos.7.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.8.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-8" data-i="8">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.8.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.8.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.8.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.8.ramo}} · {{projetos.8.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-8"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.8.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.8.resultado}}</p><a class="trabalhos__link" href="{{projetos.8.link}}" target="_blank" rel="noopener">{{projetos.8.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.9.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-9" data-i="9">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.9.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.9.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.9.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.9.ramo}} · {{projetos.9.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-9"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.9.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.9.resultado}}</p><a class="trabalhos__link" href="{{projetos.9.link}}" target="_blank" rel="noopener">{{projetos.9.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.10.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-10" data-i="10">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.10.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.10.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.10.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.10.ramo}} · {{projetos.10.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-10"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.10.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.10.resultado}}</p><a class="trabalhos__link" href="{{projetos.10.link}}" target="_blank" rel="noopener">{{projetos.10.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.11.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-11" data-i="11">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.11.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.11.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.11.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.11.ramo}} · {{projetos.11.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-11"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.11.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.11.resultado}}</p><a class="trabalhos__link" href="{{projetos.11.link}}" target="_blank" rel="noopener">{{projetos.11.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.12.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-12" data-i="12">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.12.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.12.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.12.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.12.ramo}} · {{projetos.12.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-12"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.12.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.12.resultado}}</p><a class="trabalhos__link" href="{{projetos.12.link}}" target="_blank" rel="noopener">{{projetos.12.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.13.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-13" data-i="13">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.13.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.13.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.13.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.13.ramo}} · {{projetos.13.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-13"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.13.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.13.resultado}}</p><a class="trabalhos__link" href="{{projetos.13.link}}" target="_blank" rel="noopener">{{projetos.13.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+      <li class="trabalho" style="--cor: {{projetos.14.cor}}">
+        <button class="trabalhos__linha" type="button" aria-expanded="false" aria-controls="trabalho-14" data-i="14">
+          <span class="trabalhos__mini"><img src="casos/{{projetos.14.slug}}-p.webp" alt="" width="224" height="140" loading="lazy" decoding="async"></span>
+          <span class="trabalhos__nome">{{projetos.14.nome}}</span>
+          <span class="trabalhos__tipo etiqueta">{{projetos.14.tipo}}</span>
+          <span class="trabalhos__ramo">{{projetos.14.ramo}} · {{projetos.14.ano}}</span>
+          <span class="trabalhos__mais" aria-hidden="true"></span>
+        </button>
+        <div class="trabalhos__painel" id="trabalho-14"><div class="trabalhos__painel-dentro">
+          <span class="trabalhos__foto"><img src="casos/{{projetos.14.slug}}.webp" alt="" width="1920" height="1200" loading="lazy" decoding="async"></span>
+          <div class="trabalhos__resultado"><p>{{projetos.14.resultado}}</p><a class="trabalhos__link" href="{{projetos.14.link}}" target="_blank" rel="noopener">{{projetos.14.linkTexto}} ↗</a></div>
+        </div></div>
+      </li>
+    </ol>
+  </div>
+</section>

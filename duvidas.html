@@ -1,0 +1,28 @@
+<!-- Dúvidas: acordeão, uma resposta aberta por vez (motion/acordeao.js) -->
+<section class="duvidas" id="duvidas" data-faixa="conteudo" aria-labelledby="duvidas-titulo">
+  <div class="duvidas__dentro">
+    <h2 class="titulo" id="duvidas-titulo">{{duvidas.titulo}}</h2>
+    <ul class="duvidas__lista">
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-0" aria-expanded="false" aria-controls="duvida-0-resposta"><span>{{duvidas.lista.0.pergunta}}</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-0-resposta" role="region" aria-labelledby="duvida-0"><div><p>{{duvidas.lista.0.resposta}}</p></div></div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-1" aria-expanded="false" aria-controls="duvida-1-resposta"><span>{{duvidas.lista.1.pergunta}}</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-1-resposta" role="region" aria-labelledby="duvida-1"><div><p>{{duvidas.lista.1.resposta}}</p></div></div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-2" aria-expanded="false" aria-controls="duvida-2-resposta"><span>{{duvidas.lista.2.pergunta}}</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-2-resposta" role="region" aria-labelledby="duvida-2"><div><p>{{duvidas.lista.2.resposta}}</p></div></div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-3" aria-expanded="false" aria-controls="duvida-3-resposta"><span>{{duvidas.lista.3.pergunta}}</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-3-resposta" role="region" aria-labelledby="duvida-3"><div><p>{{duvidas.lista.3.resposta}}</p></div></div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__botao" type="button" id="duvida-4" aria-expanded="false" aria-controls="duvida-4-resposta"><span>{{duvidas.lista.4.pergunta}}</span><span class="duvida__sinal" aria-hidden="true"></span></button></h3>
+        <div class="duvida__resposta" id="duvida-4-resposta" role="region" aria-labelledby="duvida-4"><div><p>{{duvidas.lista.4.resposta}}</p></div></div>
+      </li>
+    </ul>
+  </div>
+</section>

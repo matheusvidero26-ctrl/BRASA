@@ -1,0 +1,38 @@
+/* Tokens do site. As cores são PAPÉIS, não nomes: trocar a marca é trocar quatro valores (ou usar ?tema= na URL).
+   O tema padrão é a paleta do logo. Cada faixa da página tem duas paletas e a mancha do cursor escolhe entre elas
+   (src/gl/mesa.js lê estes papéis):
+     hero      fundo marca, nome gigante e textos em tinta          ·  dentro: fundo tinta, nome e textos claros
+     destaque  fundo marca, textos em tinta                         ·  dentro: fundo claro, textos em tinta
+     conteúdo  fundo papel, textos em tinta                         ·  dentro: fundo marca, textos em tinta
+     rodapé    fundo tinta, textos na marca                         ·  dentro: fundo marca, textos em tinta */
+:root {
+  --marca: #ff3d00;
+  --tinta: #0a0907;
+  --papel: #f3e6d6;
+  --claro: #fcf3ea;
+
+  --f-nome: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-texto: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* curvas públicas: saída quártica, saída exponencial, entrada e saída em seno */
+  --sai: cubic-bezier(0.25, 1, 0.5, 1);
+  --sai-forte: cubic-bezier(0.16, 1, 0.3, 1);
+  --vai-e-volta: cubic-bezier(0.37, 0, 0.63, 1);
+
+  /* escala de site (docs/escala.md): 1 px de design a partir de 1280 de largura, encolhe abaixo, nunca cresce */
+  --su: min(1px, 100vw / 1280);
+  --margem: 44px;
+  --largura: 1200px;
+}
+/* os outros três temas do brief: só a marca e o papel mudam */
+.tema-lilas { --marca: #b9a2ff; --papel: #efeaf5; }
+.tema-limao { --marca: #c8f03c; --papel: #eef0e2; }
+.tema-laranja { --marca: #ff6a1a; --papel: #f1e9dc; }
+
+@media (max-width: 760px) {
+  :root {
+    --su: min(1px, 100vw / 390);
+    --margem: 20px;
+  }
+}
