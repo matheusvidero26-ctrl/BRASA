@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{marca.titulo}}</title>
+  <meta name="description" content="{{marca.descricao}}">
+  <meta name="claude:search" content="Site do estúdio digital BRASA Forge, de São Paulo, que faz sites, sistemas, apps, SaaS, agentes de IA e branding. Página em vermelho-brasa, creme e preto, com o nome gigante atrás de uma TV retrô que gira com o mouse, uma mancha de fluido que troca as cores, lista de serviços que sintoniza canais, projetos, processo, dúvidas e contato pelo WhatsApp. Lembra o site de um estúdio criativo premiado.">
+  <meta name="theme-color" content="#0a0907">
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
+  <!-- Primeira pintura. Este script decide, antes de qualquer coisa aparecer:
+       · o tema (?tema=lilas, ?tema=limao ou ?tema=laranja; sem nada, o vermelho), como classe no <html>;
+       · se a página tem a mesa (WebGL2, sem "movimento reduzido") e se toca a abertura (?pronto pula, para prints);
+       · a cor de fundo da primeira tela: o preto da abertura, ou a cor da marca quando não há abertura.
+       A folha do site vem em <link> (segura a pintura até chegar), nunca pelo JS. Se o JS não subir em 4 s, as
+       classes caem e a página aparece inteira, estática, com os fundos do CSS (se ele chegar depois, a mesa entra
+       assim mesmo, sem a abertura). -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      var marcas = { vermelho: '#ff3d00', lilas: '#b9a2ff', limao: '#c8f03c', laranja: '#ff6a1a' }; // as mesmas de styles/tokens.css
+      var tema = marcas[q.get('tema')] ? q.get('tema') : 'vermelho';
+      if (tema !== 'vermelho') d.classList.add('tema-' + tema);
+      // ?cor=rrggbb prova qualquer cor de marca sem criar tema
+      var cor = /^[0-9a-f]{6}$/i.test(q.get('cor') || '') ? '#' + q.get('cor').toLowerCase() : '';
+      if (cor) {
+        d.style.setProperty('--marca', cor);
+        marcas.livre = cor;
+        tema = 'livre';
+      }
+      // as entradas das seções (textos que acendem, células que sobem) só existem com movimento; o JS as solta
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('entra');
+      var mesa = !matchMedia('(prefers-reduced-motion: reduce)').matches && 'WebGL2RenderingContext' in window;
+      var abre = mesa && !q.has('pronto');
+      window.__comMesa = mesa;
+      if (mesa) d.classList.add('com-mesa');
+      if (abre) d.classList.add('abrindo');
+      d.style.backgroundColor = abre ? '#0a0907' : marcas[tema];
+      setTimeout(function () {
+        if (window.__siteVivo) return;
+        d.classList.remove('com-mesa', 'abrindo', 'entra');
+        d.style.backgroundColor = marcas[tema];
+      }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #ff3d00; }
+    body { margin: 0; }
+    .abre { display: none; }
+    .abrindo .abre { display: grid; place-items: center; position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+    .abre__simbolo { width: 66px; height: 66px; overflow: visible; fill: var(--claro, #fcf3ea); animation: abre-nasce 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    .abre__estrela { transform-box: fill-box; transform-origin: 50% 50%; animation: abre-pulsa 1.1s cubic-bezier(0.37, 0, 0.63, 1) 0.55s infinite; }
+    @keyframes abre-nasce { from { transform: scale(0.03); } }
+    @keyframes abre-pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.7) rotate(12deg); } }
+    @media (prefers-reduced-motion: reduce) { .abre__simbolo, .abre__estrela { animation: none; } }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#manifesto">Pular para o conteúdo</a>
+  <canvas class="mesa" aria-hidden="true"></canvas>
+
+  <!-- o símbolo da abertura mora no HTML: aparece na primeira pintura, antes do JS. É a estrela de quatro pontas da
+       tela da TV do logo (o brilho de um tubo ligando): nasce de um ponto no preto e pulsa -->
+  <div class="abre" aria-hidden="true">
+    <svg class="abre__simbolo" viewBox="{{logo.estrela.viewBox}}"><path class="abre__estrela" d="{{logo.estrela.d}}"/></svg>
+  </div>
+
+  <!-- @secao barra -->
+
+  <main>
+    <!-- @secao hero -->
+
+    <!-- @secao manifesto -->
+
+    <!-- @secao servicos -->
+
+    <!-- @secao trabalhos -->
+
+    <!-- @secao processo -->
+
+    <!-- @secao duvidas -->
+  </main>
+
+  <!-- @secao rodape -->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
